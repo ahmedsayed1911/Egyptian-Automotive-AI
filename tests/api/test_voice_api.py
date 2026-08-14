@@ -12,7 +12,7 @@ from src.voice.pipeline import VoicePipeline
 from src.voice.stt import StaticTranscriptProvider
 from src.voice.tts import FailingTextToSpeechProvider
 
-from .conftest import wav_bytes
+from .conftest import browser_webm_opus_bytes, wav_bytes
 
 
 def test_voice_upload_runs_real_audio_boundary_and_returns_short_audio_reference(
@@ -59,6 +59,118 @@ def test_voice_validates_magic_not_filename(api_client: TestClient, session_id: 
     )
     assert mismatch.status_code == 415
     assert mismatch.json()["error"]["code"] == "AUDIO_TYPE_MISMATCH"
+
+
+def test_browser_mediarecorder_webm_opus_decodes_and_reaches_diagnosis(
+    api_client: TestClient, session_id: str
+):
+    browser_audio = browser_webm_opus_bytes()
+    response = api_client.post(
+        f"/api/v1/sessions/{session_id}/voice?debug=true",
+        files={
+            "audio": (
+                "recording.webm",
+                browser_audio,
+                "audio/webm;codecs=opus",
+            )
+        },
+        data={"synthesize": "false"},
+    )
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["status"] == "OK"
+    assert payload["original_transcript"]
+    assert payload["decision"] is not None
+    assert payload["debug"]["upload"] == {
+        "declared_media_type": "audio/webm;codecs=opus",
+        "detected_container": "webm",
+        "size_bytes": len(browser_audio),
+    }
+    assert "webm" in payload["debug"]["decoded_audio"]["container_format"]
+    assert payload["debug"]["decoded_audio"]["codec_name"] == "opus"
+    assert payload["debug"]["vad"]["speech_detected"] is True
+    assert payload["debug"]["failure_reason"] is None
+
+
+def test_quiet_browser_recording_is_sent_to_stt_not_rejected_as_silence(
+    api_client: TestClient, session_id: str
+):
+    response = api_client.post(
+        f"/api/v1/sessions/{session_id}/voice?debug=true",
+        files={
+            "audio": (
+                "quiet.webm",
+                browser_webm_opus_bytes(amplitude=300),
+                "audio/webm;codecs=opus",
+            )
+        },
+    )
+    payload = response.json()
+    assert payload["status"] == "OK"
+    assert payload["debug"]["vad"]["speech_detected"] is True
+
+
+def test_browser_silence_remains_no_speech(
+    api_client: TestClient, session_id: str
+):
+    response = api_client.post(
+        f"/api/v1/sessions/{session_id}/voice?debug=true",
+        files={
+            "audio": (
+                "silence.webm",
+                browser_webm_opus_bytes(speech=False),
+                "audio/webm;codecs=opus",
+            )
+        },
+    )
+    payload = response.json()
+    assert payload["status"] == "NO_SPEECH_DETECTED"
+    assert payload["debug"]["decode_success"] is True
+    assert payload["debug"]["failure_reason"] == "NO_SPEECH_DETECTED"
+
+
+def test_corrupt_browser_container_is_not_reported_as_no_speech(
+    api_client: TestClient, session_id: str
+):
+    response = api_client.post(
+        f"/api/v1/sessions/{session_id}/voice?debug=true",
+        files={
+            "audio": (
+                "broken.webm",
+                b"\x1aE\xdf\xa3" + b"broken-browser-audio",
+                "audio/webm;codecs=opus",
+            )
+        },
+    )
+    payload = response.json()
+    assert payload["status"] == "CORRUPTED_AUDIO"
+    assert payload["status"] != "NO_SPEECH_DETECTED"
+    assert payload["debug"]["decode_success"] is False
+    assert payload["debug"]["failure_reason"] == "CORRUPTED_AUDIO"
+
+
+def test_empty_and_short_uploads_have_explicit_errors(
+    api_client: TestClient, session_id: str
+):
+    empty = api_client.post(
+        f"/api/v1/sessions/{session_id}/voice",
+        files={"audio": ("empty.webm", b"", "audio/webm;codecs=opus")},
+    )
+    assert empty.status_code == 400
+    assert empty.json()["error"]["code"] == "EMPTY_AUDIO"
+
+    short = api_client.post(
+        f"/api/v1/sessions/{session_id}/voice",
+        files={
+            "audio": (
+                "short.webm",
+                browser_webm_opus_bytes(seconds=0.1),
+                "audio/webm;codecs=opus",
+            )
+        },
+    )
+    assert short.status_code == 200
+    assert short.json()["status"] == "AUDIO_TOO_SHORT"
 
 
 def test_no_speech_is_structured_and_text_session_survives(

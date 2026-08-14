@@ -26,7 +26,7 @@ def _float_samples(array: np.ndarray) -> np.ndarray:
 
 
 class AudioProcessor:
-    """Decode WAV/MP3/M4A/FLAC and produce mono 16 kHz float audio.
+    """Decode supported file and browser containers to mono 16 kHz audio.
 
     PyAV supplies the codec abstraction.  The source file is opened read-only;
     preprocessing never overwrites or copies it unless debug persistence is
@@ -58,6 +58,7 @@ class AudioProcessor:
         original_rate = 0
         original_channels = 0
         container_name = path.suffix.lower().lstrip(".")
+        codec_name = ""
         try:
             with av.open(str(path), mode="r") as container:
                 streams = [s for s in container.streams if s.type == "audio"]
@@ -65,6 +66,7 @@ class AudioProcessor:
                     raise VoiceProcessingError(
                         "CORRUPTED_AUDIO", "The file contains no audio stream.")
                 stream = streams[0]
+                codec_name = str(stream.codec_context.name or "")
                 original_rate = int(stream.codec_context.sample_rate or 0)
                 original_channels = int(stream.codec_context.channels or 0)
                 container_name = str(container.format.name or container_name)
@@ -124,6 +126,7 @@ class AudioProcessor:
             sample_count=len(samples),
             peak=peak,
             rms=rms,
+            codec_name=codec_name,
         )
         return NormalizedAudio(samples=samples, metadata=metadata)
 
@@ -184,5 +187,6 @@ def controlled_audio_variant(audio: NormalizedAudio, variant: str,
         sample_rate=audio.metadata.sample_rate,
         channels=audio.metadata.channels,
         duration_seconds=audio.metadata.duration_seconds,
-        sample_count=len(transformed), peak=peak, rms=rms)
+        sample_count=len(transformed), peak=peak, rms=rms,
+        codec_name=audio.metadata.codec_name)
     return NormalizedAudio(transformed, meta)

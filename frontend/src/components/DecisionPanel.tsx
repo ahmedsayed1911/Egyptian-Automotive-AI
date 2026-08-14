@@ -7,6 +7,7 @@ import {
   Wrench,
 } from "lucide-react";
 import type { DiagnosticResponse } from "../types";
+import { serviceRouteLabel } from "../displayLabels";
 import { SafetyBanner } from "./SafetyBanner";
 
 const bandLabels: Record<string, string> = {
@@ -15,18 +16,6 @@ const bandLabels: Record<string, string> = {
   possible: "احتمال وارد",
   less_likely: "احتمال أضعف",
   ruled_out: "مستبعد حاليًا",
-};
-
-const routeLabels: Record<string, string> = {
-  emergency_services: "مساعدة طوارئ أو ونش",
-  general_mechanic: "ميكانيكي عام",
-  auto_electrician: "كهربائي سيارات",
-  brake_specialist: "متخصص فرامل",
-  tire_specialist: "متخصص إطارات وعفشة",
-  cooling_specialist: "متخصص تبريد",
-  transmission_specialist: "متخصص فتيس",
-  fuel_injection_specialist: "متخصص حقن ووقود",
-  ac_specialist: "متخصص تكييف",
 };
 
 interface DecisionPanelProps {
@@ -136,7 +125,7 @@ export function DecisionPanel({
           </div>
           <div className="route-tags">
             {diagnostic.service_routes.map((route) => (
-              <span key={route}>{routeLabels[route] ?? route.replaceAll("_", " ")}</span>
+              <span key={route}>{serviceRouteLabel(route)}</span>
             ))}
           </div>
         </section>

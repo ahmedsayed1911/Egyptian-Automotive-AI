@@ -82,9 +82,12 @@ class VoiceConfig:
     target_channels: int = 1
     peak_target: float = 0.95
     max_normalization_gain: float = 3.0
+    min_audio_seconds: float = field(default_factory=lambda: float(os.getenv(
+        "VOICE_MIN_AUDIO_SECONDS", "0.35")))
     max_audio_seconds: float = field(default_factory=lambda: float(os.getenv(
         "VOICE_MAX_AUDIO_SECONDS", "600")))
-    supported_formats: tuple[str, ...] = (".wav", ".mp3", ".m4a", ".flac")
+    supported_formats: tuple[str, ...] = (
+        ".wav", ".mp3", ".m4a", ".flac", ".webm", ".ogg")
 
     vad_enabled: bool = field(default_factory=lambda: _env_bool(
         "VOICE_VAD_ENABLED", True))

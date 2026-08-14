@@ -51,6 +51,44 @@ def test_session_crud_vehicle_and_reset(api_client: TestClient):
     assert missing.json()["error"]["code"] == "SESSION_NOT_FOUND"
 
 
+def test_explicit_reset_clears_critical_diagnostic_state(api_client: TestClient):
+    session_id = api_client.post("/api/v1/sessions").json()["session_id"]
+    critical = api_client.post(
+        f"/api/v1/sessions/{session_id}/chat",
+        json={"message": "الفرامل طرية وبتنزل للآخر"},
+    ).json()
+    assert critical["safety"]["stop_driving"] is True
+
+    reset = api_client.post(f"/api/v1/sessions/{session_id}/reset").json()
+    replacement = reset["session"]["session_id"]
+    clean = api_client.post(
+        f"/api/v1/sessions/{replacement}/chat",
+        json={"message": "العربية بتنتش ومش بتسحب"},
+    ).json()
+    assert clean["safety"]["level"] == "attention"
+    assert clean["safety"]["stop_driving"] is False
+    assert clean["safety"]["red_flags"] == []
+
+
+def test_new_session_never_inherits_another_sessions_critical_state(
+    api_client: TestClient,
+):
+    critical_session = api_client.post("/api/v1/sessions").json()["session_id"]
+    api_client.post(
+        f"/api/v1/sessions/{critical_session}/chat",
+        json={"message": "العربية بتنتش وفي ريحة بنزين"},
+    )
+
+    clean_session = api_client.post("/api/v1/sessions").json()["session_id"]
+    clean = api_client.post(
+        f"/api/v1/sessions/{clean_session}/chat",
+        json={"message": "العربية بتنتش ومش بتسحب"},
+    ).json()
+    assert clean["safety"]["level"] == "attention"
+    assert clean["safety"]["stop_driving"] is False
+    assert clean["safety"]["red_flags"] == []
+
+
 @pytest.mark.parametrize(
     ("message", "expected_type", "stop_driving"),
     [

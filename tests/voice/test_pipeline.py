@@ -29,6 +29,15 @@ def test_audio_to_phase3_integration(voice_engine, speech_wav):
     assert result.latencies_ms["diagnostic"] >= 0
 
 
+def test_low_diagnostic_certainty_is_a_diagnostic_clarification(
+        voice_engine, speech_wav):
+    result = _pipeline(voice_engine, "العربية فيها صوت").process_audio(speech_wav)
+    assert result.status == "OK"
+    assert result.error is None
+    assert result.decision is not None
+    assert result.decision.type == "NEEDS_MORE_INFORMATION"
+
+
 def test_multi_turn_voice_reuses_phase3_session(voice_engine, speech_wav):
     first = _pipeline(voice_engine, "العربية بتنتش").process_audio(speech_wav)
     second = _pipeline(voice_engine, "اه خصوصا وانا طالع مطلع").process_audio(

@@ -321,17 +321,17 @@ def create_app(
     ) -> VoiceResponse:
         require_core(request)
         request.app.state.sessions.get(session_id)
-        path = await save_validated_upload(audio, config)
+        upload = await save_validated_upload(audio, config)
         try:
             return await asyncio.to_thread(
                 request.app.state.voice_service.process,
                 session_id,
-                path,
+                upload,
                 synthesize=synthesize,
                 debug=config.debug and debug,
             )
         finally:
-            path.unlink(missing_ok=True)
+            upload.path.unlink(missing_ok=True)
 
     @app.get(
         "/api/v1/sessions/{session_id}/diagnostics/state",

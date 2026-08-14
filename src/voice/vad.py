@@ -35,10 +35,20 @@ class EnergyVoiceActivityDetector:
         rms = np.sqrt(np.mean(frames * frames, axis=1) + 1e-12)
         dbfs = 20.0 * np.log10(rms)
         noise_floor = float(np.percentile(dbfs, 20))
+        # Browser clips often contain speech from start to finish. Then the
+        # lower percentile is still speech, not room noise, and adding the
+        # margin can put the threshold above every frame. Bound the adaptive
+        # estimate below the clip's upper energy band. Silence remains below
+        # the absolute minimum threshold and is still rejected.
+        speech_filled_ceiling = float(np.percentile(dbfs, 70)) - 3.0
+        adaptive_threshold = min(
+            noise_floor + self.config.vad_noise_margin_db,
+            speech_filled_ceiling,
+        )
         threshold = min(
             self.config.vad_max_threshold_dbfs,
             max(self.config.vad_min_threshold_dbfs,
-                noise_floor + self.config.vad_noise_margin_db),
+                adaptive_threshold),
         )
         active = dbfs >= threshold
 

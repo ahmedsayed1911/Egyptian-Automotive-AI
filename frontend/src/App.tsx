@@ -40,7 +40,10 @@ function friendlyError(error: unknown): string {
       MESSAGE_TOO_LONG: "الرسالة طويلة قوي. اختصر الوصف وجرب تاني.",
       AUDIO_TOO_LARGE: "التسجيل أطول أو أكبر من الحد المسموح. سجّل مقطع أقصر.",
       AUDIO_TOO_LONG: "التسجيل طويل. جرّب وصف مختصر للمشكلة.",
+      EMPTY_AUDIO: "التسجيل طلع فاضي. سجّل مقطع جديد.",
+      AUDIO_TOO_SHORT: "التسجيل قصير جدًا. سجّل وصف أطول شوية وجرب تاني.",
       UNSUPPORTED_AUDIO_FORMAT: "صيغة التسجيل مش مدعومة. جرّب متصفح مختلف أو اكتب الوصف.",
+      UNSUPPORTED_AUDIO_CODEC: "ترميز التسجيل مش مدعوم. جرّب متصفح مختلف أو استخدم الكتابة.",
       AUDIO_TYPE_MISMATCH: "المتصفح بعت صيغة صوت غير متوقعة. جرّب الكتابة بدل التسجيل.",
       RATE_LIMITED: "في طلبات كتير بسرعة. استنى لحظة وجرب تاني.",
       CORE_UNAVAILABLE: "خدمة التشخيص مش جاهزة دلوقتي. جرّب بعد شوية.",
@@ -52,9 +55,15 @@ function friendlyError(error: unknown): string {
 
 function voiceFailureMessage(code?: string): string {
   const messages: Record<string, string> = {
-    NO_SPEECH_DETECTED: "ماسمعناش كلام واضح في التسجيل. قرّب من الميكروفون وجرب تاني.",
+    NO_SPEECH_DETECTED: "ماسمعناش كلام واضح في التسجيل. اتأكد إن الميكروفون شغال وجرب تاني.",
+    EMPTY_AUDIO: "التسجيل طلع فاضي. سجّل مقطع جديد.",
+    AUDIO_TOO_SHORT: "التسجيل قصير جدًا. سجّل وصف أطول شوية وجرب تاني.",
     VOICE_TRANSCRIPTION_FAILED: "ماقدرناش نفهم التسجيل. جرّب مكان أهدى أو اكتب الوصف.",
+    LOW_TRANSCRIPTION_CONFIDENCE: "الصوت اتسمع لكن الكلام مش واضح كفاية. جرّب تاني أو اكتب الوصف.",
     STT_UNAVAILABLE: "تحويل الصوت مش متاح دلوقتي. استخدم الكتابة مؤقتًا.",
+    STT_MODEL_UNAVAILABLE: "تحويل الصوت مش متاح دلوقتي. استخدم الكتابة مؤقتًا.",
+    UNSUPPORTED_AUDIO_FORMAT: "صيغة التسجيل مش مدعومة. جرّب متصفح مختلف أو اكتب الوصف.",
+    UNSUPPORTED_AUDIO_CODEC: "ترميز التسجيل مش مدعوم. استخدم الكتابة مؤقتًا.",
     CORRUPTED_AUDIO: "التسجيل وصل بشكل غير سليم. سجّل مقطع جديد.",
   };
   return messages[code ?? ""] ?? "ماقدرناش نعالج الرسالة الصوتية. جرّب تاني أو استخدم الكتابة.";

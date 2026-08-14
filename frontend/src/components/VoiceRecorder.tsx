@@ -7,6 +7,8 @@ interface VoiceRecorderProps {
   onError: (message: string) => void;
 }
 
+const MIN_RECORDING_MS = 400;
+
 function recordingFormat(): { mimeType?: string; extension: string } {
   const candidates = [
     ["audio/webm;codecs=opus", "webm"],
@@ -21,6 +23,14 @@ function recordingFormat(): { mimeType?: string; extension: string } {
   return { extension: "webm" };
 }
 
+export function extensionForMimeType(mimeType: string): string {
+  const value = mimeType.toLowerCase();
+  if (value.includes("mp4") || value.includes("m4a")) return "m4a";
+  if (value.includes("ogg")) return "ogg";
+  if (value.includes("wav")) return "wav";
+  return "webm";
+}
+
 export function VoiceRecorder({ disabled = false, onAudio, onError }: VoiceRecorderProps) {
   const [recording, setRecording] = useState(false);
   const [seconds, setSeconds] = useState(0);
@@ -28,6 +38,7 @@ export function VoiceRecorder({ disabled = false, onAudio, onError }: VoiceRecor
   const stream = useRef<MediaStream | null>(null);
   const chunks = useRef<Blob[]>([]);
   const cancelled = useRef(false);
+  const startedAt = useRef(0);
 
   useEffect(() => {
     if (!recording) return;
@@ -60,6 +71,7 @@ export function VoiceRecorder({ disabled = false, onAudio, onError }: VoiceRecor
       recorder.current = activeRecorder;
       chunks.current = [];
       cancelled.current = false;
+      startedAt.current = performance.now();
       setSeconds(0);
       activeRecorder.ondataavailable = (event) => {
         if (event.data.size > 0) chunks.current.push(event.data);
@@ -69,23 +81,32 @@ export function VoiceRecorder({ disabled = false, onAudio, onError }: VoiceRecor
         stream.current = null;
         setRecording(false);
         if (cancelled.current) return;
+        const actualMimeType =
+          activeRecorder.mimeType || chunks.current[0]?.type || format.mimeType || "audio/webm";
         const blob = new Blob(chunks.current, {
-          type: activeRecorder.mimeType || format.mimeType || "audio/webm",
+          type: actualMimeType,
         });
         if (blob.size === 0) {
           onError("التسجيل طلع فاضي. جرّب تاني أو اكتب وصف المشكلة.");
           return;
         }
-        await onAudio(blob, `recording.${format.extension}`);
+        if (performance.now() - startedAt.current < MIN_RECORDING_MS) {
+          onError("التسجيل قصير جدًا. سجّل وصف أطول شوية وجرب تاني.");
+          return;
+        }
+        await onAudio(blob, `recording.${extensionForMimeType(actualMimeType)}`);
       };
       activeRecorder.start(250);
       setRecording(true);
     } catch (error) {
       const denied = error instanceof DOMException && error.name === "NotAllowedError";
+      const unsupported = error instanceof DOMException && error.name === "NotSupportedError";
       onError(
         denied
           ? "محتاج تسمح باستخدام الميكروفون علشان تسجّل رسالة صوتية."
-          : "ماقدرناش نبدأ التسجيل. جرّب الكتابة أو راجع إعدادات الميكروفون.",
+          : unsupported
+            ? "صيغة التسجيل الصوتي مش مدعومة في المتصفح ده. استخدم الكتابة مؤقتًا."
+            : "ماقدرناش نبدأ التسجيل. جرّب الكتابة أو راجع إعدادات الميكروفون.",
       );
     }
   };

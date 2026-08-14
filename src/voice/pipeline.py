@@ -54,11 +54,23 @@ class VoicePipeline:
                       *, synthesize: bool | None = None) -> VoicePipelineResult:
         latencies: dict[str, float] = {}
         started = time.perf_counter()
+        audio: NormalizedAudio | None = None
+        vad = None
         try:
             session_id = self._session(session_id)
             step = time.perf_counter()
             audio = self.audio_processor.load(audio_path)
             latencies["audio_preprocessing"] = self._ms(step)
+            if audio.metadata.duration_seconds < self.config.min_audio_seconds:
+                return self._error_result(
+                    "AUDIO_TOO_SHORT",
+                    "The recording is too short to contain a useful complaint.",
+                    session_id, latencies, audio=audio.metadata,
+                    retryable=True,
+                    details={
+                        "duration_seconds": audio.metadata.duration_seconds,
+                        "minimum_seconds": self.config.min_audio_seconds,
+                    }, started=started)
 
             step = time.perf_counter()
             vad = self.vad.detect(audio)
@@ -82,6 +94,7 @@ class VoicePipeline:
                 peak=float(abs(vad.samples).max()) if len(vad.samples) else 0.0,
                 rms=float((vad.samples * vad.samples).mean() ** 0.5)
                 if len(vad.samples) else 0.0,
+                codec_name=audio.metadata.codec_name,
             )
             speech_audio = NormalizedAudio(vad.samples, speech_meta)
             self._debug_audio(speech_audio, session_id)
@@ -104,6 +117,7 @@ class VoicePipeline:
             return self._error_result(
                 exc.error.code, exc.error.message, session_id or "", latencies,
                 retryable=exc.error.retryable, details=exc.error.details,
+                audio=audio.metadata if audio else None, vad=vad,
                 started=started)
         except Exception as exc:  # structured boundary for normal CLI use
             return self._error_result(

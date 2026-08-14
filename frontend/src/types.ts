@@ -80,6 +80,7 @@ export interface VoiceResponse {
   response_audio_url: string | null;
   response_audio_expires_in: number | null;
   error: { code: string; message: string; retryable: boolean } | null;
+  debug?: Record<string, unknown> | null;
 }
 
 export type ChatEntry =

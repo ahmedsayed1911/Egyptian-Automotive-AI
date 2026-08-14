@@ -80,6 +80,24 @@ class TestSafetyPreEmption:
         assert second.effective_safety == "critical"
         assert second.stop_driving is True
 
+    def test_brake_fluid_detail_keeps_critical_incident_active(self, engine):
+        session_id = engine.start_session()
+        first = engine.process(session_id, "الفرامل طرية وبتنزل للآخر")
+        second = engine.process(session_id, "وفي زيت فرامل تحت العربية")
+        assert first.effective_safety == "critical" and first.stop_driving
+        assert second.effective_safety == "critical" and second.stop_driving
+
+    def test_strong_unrelated_complaint_opens_clean_incident(self, engine):
+        session_id = engine.start_session()
+        engine.process(session_id, "الفرامل طرية وبتنزل للآخر")
+        second = engine.process(session_id, "العربية بتنتش ومش بتسحب")
+        state = engine.get_session(session_id)
+        assert second.type != "SAFETY_ALERT"
+        assert second.effective_safety == "attention"
+        assert second.stop_driving is False
+        assert state.active_profile_id == "ENG_MISFIRE"
+        assert state.red_flags == []
+
     def test_overheating_alert_forbids_opening_a_hot_cap(self, engine):
         decision = converse(engine, ["الحرارة دخلت الأحمر"])[-1]
         assert "غطاء الردياتير" in decision.message_ar
@@ -107,6 +125,12 @@ class TestNoOverEscalation:
         bay = converse(engine, ["في دخان طالع من تحت الكبوت"])[-1]
         assert exhaust.stop_driving is False
         assert bay.stop_driving is True
+
+    def test_negated_fuel_smell_does_not_fire_red_flag(self, engine):
+        decision = converse(
+            engine, ["العربية بتنتش ومفيش ريحة بنزين"])[-1]
+        assert "RF_FUEL_SMELL" not in decision.red_flags
+        assert decision.stop_driving is False
 
 
 # ==========================================================================

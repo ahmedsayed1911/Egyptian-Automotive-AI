@@ -84,3 +84,35 @@ def wav_bytes(*, speech: bool = True, seconds: float = 0.7) -> bytes:
             frames.append(struct.pack("<h", sample))
         handle.writeframes(b"".join(frames))
     return output.getvalue()
+
+
+def browser_webm_opus_bytes(
+    *, speech: bool = True, seconds: float = 0.9, amplitude: int = 6000
+) -> bytes:
+    """A browser-compatible MediaRecorder container/codec fixture."""
+    import av
+    import numpy as np
+
+    rate = 48_000
+    count = int(rate * seconds)
+    if speech:
+        positions = np.arange(count, dtype=np.float32) / rate
+        envelope = 0.55 + 0.45 * np.sin(2 * math.pi * 3.0 * positions) ** 2
+        samples = (
+            amplitude * envelope * np.sin(2 * math.pi * 220 * positions)
+        ).astype("<i2")
+    else:
+        samples = np.zeros(count, dtype="<i2")
+
+    output = io.BytesIO()
+    with av.open(output, "w", format="webm") as container:
+        stream = container.add_stream("libopus", rate=rate)
+        stream.layout = "mono"
+        frame = av.AudioFrame.from_ndarray(
+            samples.reshape(1, -1), format="s16", layout="mono")
+        frame.sample_rate = rate
+        for packet in stream.encode(frame):
+            container.mux(packet)
+        for packet in stream.encode(None):
+            container.mux(packet)
+    return output.getvalue()

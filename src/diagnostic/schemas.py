@@ -218,6 +218,7 @@ class SessionState:
     active_profile_id: str = ""
     effective_safety: str = "normal"
     stop_driving: bool = False
+    critical_incident_families: list[str] = field(default_factory=list)
     knowledge_status: str = "UNVALIDATED"
     intent: str = "FAULT_DIAGNOSIS"
     resolved: bool = False
@@ -242,6 +243,8 @@ class SessionState:
             "active_profile_id": self.active_profile_id,
             "effective_safety": self.effective_safety,
             "stop_driving": self.stop_driving,
+            "critical_incident_families": list(
+                self.critical_incident_families),
             "knowledge_status": self.knowledge_status,
             "intent": self.intent,
             "resolved": self.resolved,

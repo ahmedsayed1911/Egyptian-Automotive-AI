@@ -27,8 +27,8 @@ retrieval, FastAPI, and a responsive React/TypeScript RTL interface.
 
 | Knowledge | Retrieval | Safety evaluation | Verification |
 |---|---|---|---|
-| 220 canonical symptoms | 88.52% Top-1 | 100% critical red-flag recall | 776 Python tests |
-| 56 diagnostic profiles | 98.36% Top-3 recall | 100% stop-driving accuracy | 6 frontend tests |
+| 220 canonical symptoms | 88.52% Top-1 | 100% critical red-flag recall | 787 Python tests |
+| 56 diagnostic profiles | 98.36% Top-3 recall | 100% stop-driving accuracy | 10 frontend tests |
 | 101 causes / 1,273 mappings | 0.9344 MRR | 0 false critical escalations | GitHub Actions passing |
 
 ## Contents
@@ -221,8 +221,9 @@ driver actions can be removed.
 
 ### Voice
 
-Audio is decoded, normalized to mono 16 kHz, passed through conservative voice
-activity detection, and transcribed by faster-whisper. Automotive corrections
+Audio—including browser-native WebM/Opus and Ogg/Opus—is decoded, normalized to
+mono 16 kHz, passed through conservative voice activity detection, and
+transcribed by faster-whisper. Automotive corrections
 preserve both raw and normalized transcripts, while a dedicated safety pass
 protects red flags and negation before the same diagnostic engine handles the
 turn. TTS failure never removes the text response.
@@ -306,8 +307,8 @@ generated answer.
 | Critical red-flag recall | 100% | 21 curated critical cases |
 | Stop-driving accuracy | 100% | Curated safety cases |
 | False critical escalations | 0 / 69 benign cases | Curated benign cases |
-| Python tests | 776 passed | Local and GitHub Actions |
-| Frontend tests | 6 passed | Vitest |
+| Python tests | 787 passed | Local and GitHub Actions |
+| Frontend tests | 10 passed | Vitest |
 | Frontend production build | Passed | TypeScript + Vite |
 
 These are deterministic evaluation-set measurements. They are not claims of
@@ -483,7 +484,7 @@ depends on the installed PyAV/FFmpeg backend.
 python -m pytest -q
 ~~~
 
-Current verified result: **776 passed**.
+Current verified result: **787 passed**.
 
 ### Frontend
 
@@ -493,7 +494,7 @@ pnpm test
 pnpm build
 ~~~
 
-Current verified result: **6 tests passed** and the production build passed.
+Current verified result: **10 tests passed** and the production build passed.
 The same Python and frontend gates run in
 [GitHub Actions](https://github.com/ahmedsayed1911/Egyptian-Automotive-AI/actions/workflows/ci.yml).
 

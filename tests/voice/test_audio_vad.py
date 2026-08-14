@@ -62,7 +62,7 @@ def test_missing_audio_is_structured(tmp_path):
 
 
 def test_unsupported_audio_is_structured(tmp_path):
-    path = tmp_path / "sample.ogg"
+    path = tmp_path / "sample.aac"
     path.write_bytes(b"not audio")
     with pytest.raises(VoiceProcessingError) as caught:
         AudioProcessor().load(path)

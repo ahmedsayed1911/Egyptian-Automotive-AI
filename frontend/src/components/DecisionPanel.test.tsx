@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { criticalDiagnostic, diagnostic } from "../test/fixtures";
+import { serviceRouteLabels } from "../displayLabels";
 import { DecisionPanel } from "./DecisionPanel";
 
 describe("DecisionPanel", () => {
@@ -16,7 +17,20 @@ describe("DecisionPanel", () => {
     render(<DecisionPanel diagnostic={criticalDiagnostic} onAnswer={vi.fn()} />);
     const alert = screen.getByRole("alert", { name: "ما تسوقش العربية" });
     expect(alert).toBeInTheDocument();
-    expect(screen.getByText("مساعدة طوارئ أو ونش")).toBeInTheDocument();
+    expect(screen.getByText("خدمات الطوارئ")).toBeInTheDocument();
+  });
+
+  it("localizes every canonical service route without raw English identifiers", () => {
+    const routes = Object.keys(serviceRouteLabels);
+    const { container } = render(
+      <DecisionPanel diagnostic={{ ...diagnostic, service_routes: routes }} onAnswer={vi.fn()} />,
+    );
+    for (const label of Object.values(serviceRouteLabels)) {
+      expect(screen.getByText(label)).toBeInTheDocument();
+    }
+    for (const route of routes) {
+      expect(container.textContent).not.toContain(route);
+    }
   });
 
   it("sends a structured follow-up option", () => {

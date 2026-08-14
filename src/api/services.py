@@ -10,6 +10,7 @@ from pathlib import Path
 from src.diagnostic.engine import DiagnosticEngine
 from src.voice.pipeline import VoicePipeline
 
+from .audio_upload import ValidatedAudioUpload
 from .config import ApiConfig
 from .errors import ApiError
 from .metrics import AppMetrics
@@ -67,7 +68,7 @@ class VoiceService:
     def process(
         self,
         session_id: str,
-        audio_path: Path,
+        upload: ValidatedAudioUpload,
         *,
         synthesize: bool,
         debug: bool,
@@ -83,7 +84,7 @@ class VoiceService:
         try:
             with self.sessions.guard(session_id):
                 result = self.pipeline.process_audio(
-                    audio_path,
+                    upload.path,
                     session_id,
                     output_path,
                     synthesize=synthesize,
@@ -121,6 +122,36 @@ class VoiceService:
                     retryable=result.tts.error.retryable,
                 )
                 self.metrics.increment("tts_errors")
+            voice_debug = None
+            if debug:
+                decoded = result.audio
+                voice_debug = {
+                    "upload": upload.debug_dict(),
+                    "decode_success": decoded is not None,
+                    "decoded_audio": ({
+                        "container_format": decoded.container_format,
+                        "codec_name": decoded.codec_name,
+                        "original_sample_rate": decoded.original_sample_rate,
+                        "original_channels": decoded.original_channels,
+                        "sample_rate": decoded.sample_rate,
+                        "channels": decoded.channels,
+                        "duration_seconds": round(
+                            decoded.duration_seconds, 4),
+                        "rms": round(decoded.rms, 6),
+                        "peak": round(decoded.peak, 6),
+                    } if decoded is not None else None),
+                    "vad": result.vad.to_dict() if result.vad else None,
+                    "transcript": {
+                        "length": len(transcript.original_transcript),
+                        "confidence": transcript.transcript_confidence,
+                        "language": transcript.language,
+                    } if transcript else None,
+                    "failure_reason": result.error.code if result.error else None,
+                    "latencies_ms": {
+                        key: round(value, 3)
+                        for key, value in result.latencies_ms.items()
+                    },
+                }
             return VoiceResponse(
                 status=result.status,
                 session_id=session_id,
@@ -135,6 +166,7 @@ class VoiceService:
                 response_audio_url=response_audio_url,
                 response_audio_expires_in=response_audio_expires_in,
                 error=error,
+                debug=voice_debug,
             )
         except ApiError:
             if token and output_path is not None:

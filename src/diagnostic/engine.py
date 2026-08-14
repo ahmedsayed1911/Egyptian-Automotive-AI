@@ -113,6 +113,14 @@ class DiagnosticEngine:
         trace.language_mix = normalized.detected_language_mix
         trace.timings_ms["normalize"] = (time.perf_counter() - started) * 1000
 
+        # A critical safety floor belongs to one incident, not forever to the
+        # browser session. Only a confident match to a clearly unrelated
+        # symptom family opens a fresh diagnostic context. Pending answers,
+        # vague turns, and related families always keep the safety floor.
+        detected = extract_symptoms(user_text)
+        if self._starts_clearly_new_incident(state, user_text, detected):
+            self._clear_diagnostic_context(state)
+
         # 1. An answer to a pending question is evidence, not a new complaint.
         if state.pending_question_id:
             self._record_answer(state, user_text, trace)
@@ -130,7 +138,6 @@ class DiagnosticEngine:
 
         # 3. Symptoms and red flags — before any retrieval.
         symptom_start = time.perf_counter()
-        detected = extract_symptoms(user_text)
         for symptom in detected:
             if symptom.concept not in [s.concept for s in state.detected_symptoms]:
                 state.detected_symptoms.append(symptom)
@@ -151,6 +158,8 @@ class DiagnosticEngine:
 
         # 4. Safety pre-empts the conversation when it demands action now.
         if verdict.demands_immediate_response:
+            self._remember_critical_incident_family(
+                state, user_text, detected)
             return self._safety_alert(state, verdict, trace)
 
         # 5. Retrieval.
@@ -207,6 +216,8 @@ class DiagnosticEngine:
         state.stop_driving = verdict.stop_driving
         trace.safety = verdict.to_dict()
         if verdict.demands_immediate_response:
+            self._remember_critical_incident_family(
+                state, user_text, detected)
             return self._safety_alert(state, verdict, trace)
 
         # 6. Score causes against the evidence gathered so far.
@@ -406,6 +417,82 @@ class DiagnosticEngine:
         return self._finish(state, decision, trace, time.perf_counter())
 
     # ---- helpers ---------------------------------------------------------
+    def _starts_clearly_new_incident(self, state: SessionState, user_text: str,
+                                     detected) -> bool:
+        """Return true only for a strong, ontology-disjoint topic change.
+
+        A safety alert often returns before a profile is committed. The
+        incident-family anchor recorded on that alert lets a later standalone
+        complaint be compared without weakening continuation safety. Retrieval
+        must independently agree on one family and its plausible subsystems
+        must have negligible overlap with every incident anchor.
+        """
+        if (not state.stop_driving
+                or state.effective_safety != "critical"
+                or state.pending_question_id
+                or not state.critical_incident_families
+                or not any(item.source == "alias" for item in detected)):
+            return False
+        result = self.retriever.retrieve(
+            user_text, self.config, detected,
+            context_families=(), context_profiles=())
+        if (result.match_quality != "high_match"
+                or len(result.competing_families) != 1
+                or result.best is None):
+            return False
+        new_family = result.best.family
+        if new_family in state.critical_incident_families:
+            return False
+        new = FAMILY_BY_KEY.get(new_family)
+        if new is None:
+            return False
+        for family_key in state.critical_incident_families:
+            previous = FAMILY_BY_KEY.get(family_key)
+            if previous is None:
+                return False
+            shared = (previous.plausible_subsystems
+                      & new.plausible_subsystems)
+            combined = (previous.plausible_subsystems
+                        | new.plausible_subsystems)
+            if shared and len(shared) / max(1, len(combined)) > 0.10:
+                return False
+        return True
+
+    def _remember_critical_incident_family(self, state: SessionState,
+                                            user_text: str, detected) -> None:
+        """Anchor a critical incident only when retrieval strongly agrees."""
+        result = self.retriever.retrieve(
+            user_text, self.config, detected,
+            context_families=(), context_profiles=())
+        if (result.match_quality != "high_match"
+                or len(result.competing_families) != 1
+                or result.best is None):
+            return
+        family = result.best.family
+        if family not in state.critical_incident_families:
+            state.critical_incident_families.append(family)
+
+    @staticmethod
+    def _clear_diagnostic_context(state: SessionState) -> None:
+        """Clear one incident while preserving session identity and vehicle."""
+        state.detected_symptoms.clear()
+        state.red_flags.clear()
+        state.candidate_profiles.clear()
+        state.candidate_causes.clear()
+        state.asked_questions.clear()
+        state.pending_question_id = ""
+        state.answers.clear()
+        state.evidence.clear()
+        state.ruled_out_causes.clear()
+        state.active_symptom_id = ""
+        state.active_profile_id = ""
+        state.effective_safety = "normal"
+        state.stop_driving = False
+        state.critical_incident_families.clear()
+        state.knowledge_status = "UNVALIDATED"
+        state.intent = "FAULT_DIAGNOSIS"
+        state.resolved = False
+
     def _record_answer(self, state: SessionState, user_text: str,
                        trace: TurnTrace) -> None:
         question_id = state.pending_question_id

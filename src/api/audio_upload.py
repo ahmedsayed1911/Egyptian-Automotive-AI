@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import tempfile
+from dataclasses import dataclass
 from pathlib import Path
 
 from fastapi import UploadFile
@@ -20,6 +21,21 @@ _MEDIA_TYPES = {
     "ogg": {"audio/ogg", "application/ogg"},
 }
 _GENERIC_MEDIA_TYPES = {"", "application/octet-stream"}
+
+
+@dataclass(frozen=True)
+class ValidatedAudioUpload:
+    path: Path
+    declared_media_type: str
+    detected_container: str
+    size_bytes: int
+
+    def debug_dict(self) -> dict[str, str | int]:
+        return {
+            "declared_media_type": self.declared_media_type,
+            "detected_container": self.detected_container,
+            "size_bytes": self.size_bytes,
+        }
 
 
 def detect_audio_container(header: bytes) -> str | None:
@@ -40,7 +56,9 @@ def detect_audio_container(header: bytes) -> str | None:
     return None
 
 
-async def save_validated_upload(upload: UploadFile, config: ApiConfig) -> Path:
+async def save_validated_upload(
+    upload: UploadFile, config: ApiConfig
+) -> ValidatedAudioUpload:
     """Stream an upload to a private temp file with bounded memory and size."""
     handle = tempfile.NamedTemporaryFile(
         prefix="automotive-upload-", suffix=".pending", delete=False
@@ -75,7 +93,8 @@ async def save_validated_upload(upload: UploadFile, config: ApiConfig) -> Path:
                 "UNSUPPORTED_AUDIO_FORMAT",
                 "The uploaded bytes are not a supported audio container.",
             )
-        claimed = (upload.content_type or "").split(";", 1)[0].strip().lower()
+        declared_media_type = (upload.content_type or "").strip().lower()
+        claimed = declared_media_type.split(";", 1)[0]
         if claimed not in _GENERIC_MEDIA_TYPES and claimed not in _MEDIA_TYPES[container]:
             raise ApiError(
                 415,
@@ -83,13 +102,16 @@ async def save_validated_upload(upload: UploadFile, config: ApiConfig) -> Path:
                 "The declared media type does not match the audio container.",
                 details={"detected_format": container},
             )
-        # Phase 4 deliberately exposes only four file extensions. PyAV detects
-        # the real container from bytes, so browser-native WebM/Ogg can use a
-        # private accepted suffix without expanding the public voice contract.
-        private_suffix = "wav" if container in {"webm", "ogg"} else container
-        final_path = path.with_suffix(f".{private_suffix}")
+        # Preserve the real container. A WebM/Opus upload named as WAV is
+        # misleading in traces and makes decoding rely on probing heuristics.
+        final_path = path.with_suffix(f".{container}")
         path.replace(final_path)
-        return final_path
+        return ValidatedAudioUpload(
+            path=final_path,
+            declared_media_type=declared_media_type,
+            detected_container=container,
+            size_bytes=total,
+        )
     except Exception:
         handle.close()
         path.unlink(missing_ok=True)

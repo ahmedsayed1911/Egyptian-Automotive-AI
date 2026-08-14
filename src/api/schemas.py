@@ -149,6 +149,7 @@ class VoiceResponse(ApiModel):
     response_audio_url: str | None = None
     response_audio_expires_in: int | None = None
     error: VoiceErrorResponse | None = None
+    debug: dict[str, Any] | None = None
 
 
 class DiagnosticStateResponse(ApiModel):

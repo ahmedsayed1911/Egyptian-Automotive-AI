@@ -41,6 +41,7 @@ class AudioMetadata:
     sample_count: int
     peak: float
     rms: float
+    codec_name: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
