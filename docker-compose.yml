@@ -1,0 +1,35 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      APP_DEBUG: ${APP_DEBUG:-false}
+      APP_CORS_ORIGINS: ${APP_CORS_ORIGINS:-http://localhost:8080}
+      SESSION_TTL_SECONDS: ${SESSION_TTL_SECONDS:-3600}
+      ALLOW_UNREVIEWED_KNOWLEDGE: ${ALLOW_UNREVIEWED_KNOWLEDGE:-true}
+      VOICE_STT_MODEL: ${VOICE_STT_MODEL:-base}
+      VOICE_STT_DEVICE: ${VOICE_STT_DEVICE:-cpu}
+      VOICE_STT_COMPUTE_TYPE: ${VOICE_STT_COMPUTE_TYPE:-int8}
+      VOICE_TTS_ENABLED: ${VOICE_TTS_ENABLED:-false}
+      VOICE_TTS_PROVIDER: ${VOICE_TTS_PROVIDER:-pyttsx3}
+    volumes:
+      - whisper-cache:/home/app/.cache/huggingface
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ""
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    restart: unless-stopped
+
+volumes:
+  whisper-cache:

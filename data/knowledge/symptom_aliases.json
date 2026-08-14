@@ -1,0 +1,597 @@
+{
+  "_meta": {
+    "description": "Surface phrasings grouped by machine concept. Keys without a prefix are symptom concepts; keys prefixed 'part:' are component names including transcription variants. Egyptian Arabic is listed first and is the primary asset — MSA and English are additions, not replacements.",
+    "languages": [
+      "egyptian_arabic",
+      "msa",
+      "english",
+      "mixed"
+    ],
+    "concept_groups": 47,
+    "total_groups": 70
+  },
+  "groups": {
+    "auto_delayed_shift": [
+      "بيتأخر في النقلات",
+      "بياخد وقت",
+      "بيطول عشان ينقل",
+      "النقلة معلقة",
+      "تأخير في الاستجابة",
+      "delayed shift",
+      "slow to change"
+    ],
+    "auto_harsh_shift": [
+      "خبط في النقل",
+      "عضة",
+      "قفشة",
+      "بتخبط في بعضها",
+      "harsh shift",
+      "hard shift bang"
+    ],
+    "battery_drains": [
+      "البطارية نامت",
+      "البطارية بتنام",
+      "مابتجمعش شحن",
+      "الشحن بيهرب",
+      "بتخلص قوام",
+      "لازم آخد وصلة",
+      "بتفضى بسرعة",
+      "battery dies",
+      "battery drains",
+      "flat battery"
+    ],
+    "bearing_noise": [
+      "في ونة",
+      "في زنة",
+      "صوت ونة",
+      "humming",
+      "wheel bearing noise"
+    ],
+    "black_smoke": [
+      "دخان أسود",
+      "بتهبب",
+      "هباب",
+      "دخان أسود من الشكمان",
+      "black smoke"
+    ],
+    "blue_smoke": [
+      "دخنة زرقاء",
+      "بتاكل زيت وبتدخن",
+      "blue smoke",
+      "burning oil"
+    ],
+    "boiling_over": [
+      "غليت",
+      "بتغلي",
+      "جابت مية",
+      "طلعت مية من الرادياتير",
+      "boiling",
+      "boiling over"
+    ],
+    "brake_clunk": [
+      "بتخبط",
+      "تكتكة",
+      "كركبة",
+      "ونة",
+      "brake clunk",
+      "rattle"
+    ],
+    "brake_grinding": [
+      "حكة حديد في حديد",
+      "كشط حديد",
+      "خروشة",
+      "صوت كشط",
+      "grinding",
+      "metal on metal"
+    ],
+    "brake_judder": [
+      "رجرجة",
+      "غربلة",
+      "بترعش",
+      "رعشة",
+      "بتهتز",
+      "تنطيط",
+      "بترج",
+      "judder",
+      "brake vibration",
+      "shudder"
+    ],
+    "brake_pedal_hard": [
+      "الدواسة متحجرة",
+      "ناشفة",
+      "زي الحيطة",
+      "محجرة",
+      "قفشت",
+      "hard pedal",
+      "stiff pedal"
+    ],
+    "brake_pedal_soft": [
+      "الدواسة طرية",
+      "بتنزل للأخر",
+      "زي السفنج",
+      "بتغرق",
+      "مفيهاش عصب",
+      "بتبلع لتحت",
+      "الفرامل هربت",
+      "soft pedal",
+      "spongy pedal"
+    ],
+    "brake_pull": [
+      "الطارة تلعب يمين وشمال",
+      "بتسحب لجنب",
+      "brake pull",
+      "pulling"
+    ],
+    "brake_squeal": [
+      "بتصفر",
+      "تزييق",
+      "صفارة",
+      "صريخ",
+      "بتزأر",
+      "تصفير",
+      "brake squeal",
+      "squealing brakes"
+    ],
+    "burning_smell": [
+      "ريحة شياط",
+      "ريحة حريق",
+      "ريحة غريبة",
+      "شياط",
+      "burning smell",
+      "smell of burning"
+    ],
+    "charge_warning_lamp": [
+      "لمبة البطارية قادت",
+      "علامة البطارية",
+      "لمبة الدينامو",
+      "علامة شحن البطارية منورة",
+      "battery light",
+      "charging light"
+    ],
+    "check_engine_lamp": [
+      "لمبة التشيك",
+      "تشيك إنجن",
+      "لمبة الأعطال",
+      "علامة الموتور الصفراء",
+      "علامة فحص المحرك",
+      "check engine",
+      "engine light",
+      "mil"
+    ],
+    "clutch_slipping": [
+      "بتزحلق",
+      "بيزحلق",
+      "بيتزحلق",
+      "مش محمل على الموتور",
+      "بيفوت ومبتسحبش",
+      "بيفلت",
+      "clutch slip",
+      "slipping"
+    ],
+    "coolant_loss": [
+      "مية الرادياتير بتنقص",
+      "المياه بتنقص",
+      "الكولنت بينقص",
+      "losing coolant",
+      "coolant loss"
+    ],
+    "dash_lights_unstable": [
+      "التابلوه بيعشق",
+      "العدادات بتلعب",
+      "التابلوه يظلم",
+      "الكهرباء مهيسة",
+      "dashboard flicker"
+    ],
+    "engine_knock": [
+      "ركبة",
+      "فيه ركبة",
+      "بيخبط",
+      "بيلت",
+      "رجة جامدة",
+      "صوت الموتور عالي",
+      "knocking",
+      "engine knock",
+      "pinging"
+    ],
+    "engine_revs_no_drive": [
+      "الموتور صوته يعلى بس مابتتحركش",
+      "بيعرق أر بي إم عالي",
+      "rpm عالي والعربية مابتنقلش",
+      "engine revs no movement"
+    ],
+    "fan_not_working": [
+      "المروحة مش ملاحقة",
+      "مروحة التبريد مش بتلف",
+      "cooling fan not working"
+    ],
+    "fuel_smell": [
+      "ريحة بنزين",
+      "بنزين بيهرب",
+      "fuel smell",
+      "smell of petrol"
+    ],
+    "gear_grinding": [
+      "بيقرمش تروس",
+      "بيقرقش",
+      "التروس بتجرح",
+      "حكة حديد",
+      "بيعض",
+      "grinding gears",
+      "crunching"
+    ],
+    "hard_shift": [
+      "العصاية تقيلة",
+      "محجرة",
+      "بتعشق بصعوبة",
+      "عاصي",
+      "بعافر",
+      "الفتيس محجر",
+      "hard to shift",
+      "notchy"
+    ],
+    "hard_start_cranks": [
+      "الكهرباء واصلة بس مش بيلقط",
+      "بتلف ومش بتشتغل",
+      "بتدور ومش بتقوم",
+      "cranks but doesn't start",
+      "crank no start"
+    ],
+    "heavy_steering": [
+      "الدركسيون تقل",
+      "الدركسيون تقيل",
+      "الدريكسيون تقيل",
+      "الدريكسيون تقل",
+      "الطارة تقلت",
+      "فصلت باور",
+      "heavy steering",
+      "steering hard"
+    ],
+    "jump_start_needed": [
+      "بآخد وصلة",
+      "بوصّل من عربية تانية",
+      "jump start",
+      "boost"
+    ],
+    "lights_flicker": [
+      "بترعش",
+      "بتعشق",
+      "بتنور وتطفي",
+      "بتسقط إضاءة",
+      "بترقص",
+      "flickering",
+      "lights flicker",
+      "dimming"
+    ],
+    "misfire": [
+      "بتنتش",
+      "نتشة",
+      "في نتشة",
+      "بتقطع",
+      "تقطيعة",
+      "بتنفض",
+      "نفضة",
+      "الموتور بينفض",
+      "غرفة مش شغالة",
+      "قايم على 3 غرف",
+      "بيرعش",
+      "misfire",
+      "engine misfire",
+      "rough running"
+    ],
+    "no_crank_click": [
+      "بتكتك ومبتدورش",
+      "تكة واحدة",
+      "تكتكة",
+      "صوت تكتكة",
+      "تكتكة سريعة",
+      "بتكتك",
+      "مرش بيتك على الفاضي",
+      "تكتكتك",
+      "clicking",
+      "click no crank"
+    ],
+    "no_crank_silent": [
+      "مبتنطقش",
+      "مفيش أي استجابة",
+      "المفتاح بيلف على الفاضي",
+      "مكلبشة",
+      "مش عايزة تدور خالص",
+      "مبتدورش",
+      "مابتدورش",
+      "مش بتدور",
+      "no crank",
+      "no response"
+    ],
+    "overheating": [
+      "بتسخن",
+      "الحرارة بترفع",
+      "الحرارة بتعلى",
+      "بتعلى",
+      "سخونية",
+      "الحرارة عالية",
+      "بتسخن نار",
+      "overheating",
+      "running hot"
+    ],
+    "part:abs": [
+      "إيه بي إس",
+      "ابس",
+      "abs"
+    ],
+    "part:alternator": [
+      "دينامو",
+      "الدينامو",
+      "دينمو",
+      "الدينمو",
+      "دنيمو",
+      "alternator",
+      "dynamo"
+    ],
+    "part:battery": [
+      "بطارية",
+      "البطارية",
+      "بطاريه",
+      "battery"
+    ],
+    "part:brake_discs": [
+      "طنابير",
+      "الطنابير",
+      "طنبورة",
+      "هوبات",
+      "ديسك الفرامل",
+      "brake disc",
+      "rotor",
+      "rotors"
+    ],
+    "part:brake_fluid": [
+      "زيت الفرامل",
+      "الباكم",
+      "باكم",
+      "brake fluid"
+    ],
+    "part:brake_pads": [
+      "تيل",
+      "التيل",
+      "تيل الفرامل",
+      "brake pad",
+      "brake pads"
+    ],
+    "part:catalytic_converter": [
+      "علبة البيئة",
+      "الشكمان",
+      "المحول الحفاز",
+      "catalytic converter",
+      "cat"
+    ],
+    "part:clutch": [
+      "دبرياج",
+      "الدبرياج",
+      "ديسك",
+      "طقم الدبرياج",
+      "clutch"
+    ],
+    "part:fuel_pump": [
+      "طلمبة البنزين",
+      "طرمبة البنزين",
+      "طلمبه البنزين",
+      "fuel pump"
+    ],
+    "part:ignition_coil": [
+      "كويل",
+      "كويلات",
+      "الكويل",
+      "بوبينة",
+      "بوبينه",
+      "موبينة",
+      "موبينه",
+      "الموبينة",
+      "ignition coil",
+      "coil"
+    ],
+    "part:injectors": [
+      "بخاخات",
+      "البخاخات",
+      "رشاشات",
+      "حاقن",
+      "injector",
+      "injectors"
+    ],
+    "part:maf_sensor": [
+      "حساس الهوا",
+      "حساس الهواء",
+      "ماف",
+      "maf",
+      "mass air flow"
+    ],
+    "part:map_sensor": [
+      "حساس الضغط",
+      "ماب",
+      "map",
+      "map sensor"
+    ],
+    "part:oxygen_sensor": [
+      "حساس الأكسجين",
+      "حساس الاوكسجين",
+      "بوجية الأكسجين",
+      "o2 sensor",
+      "oxygen sensor",
+      "lambda"
+    ],
+    "part:power_steering": [
+      "باور",
+      "الباور",
+      "دركسيون",
+      "دريكسيون",
+      "الطارة",
+      "power steering",
+      "steering"
+    ],
+    "part:radiator": [
+      "رادياتير",
+      "الرادياتير",
+      "ردياتير",
+      "الردياتير",
+      "radiator"
+    ],
+    "part:spark_plugs": [
+      "بوجيه",
+      "بوجيهات",
+      "البوجيه",
+      "البوجيهات",
+      "بوجيهات العربية",
+      "شمعات",
+      "شمعات الاحتراق",
+      "شمعة الإشعال",
+      "spark plug",
+      "spark plugs",
+      "plugs"
+    ],
+    "part:starter": [
+      "مارش",
+      "المارش",
+      "مرش",
+      "المرش",
+      "سلف",
+      "السلف",
+      "starter",
+      "starter motor"
+    ],
+    "part:thermostat": [
+      "ترموستات",
+      "الترموستات",
+      "طرموستات",
+      "thermostat"
+    ],
+    "part:timing_belt": [
+      "كاتينة",
+      "كتينة",
+      "الكاتينة",
+      "سير كاتينة",
+      "سير الكاتينة",
+      "تايمن",
+      "التايمن",
+      "timing belt",
+      "timing chain"
+    ],
+    "part:transmission": [
+      "فتيس",
+      "الفتيس",
+      "جير",
+      "الجير",
+      "ناقل الحركة",
+      "gearbox",
+      "transmission"
+    ],
+    "part:water_pump": [
+      "طلمبة المياه",
+      "طرمبة المياه",
+      "طلمبة الميه",
+      "water pump"
+    ],
+    "part:window_motor": [
+      "مكنة الإزاز",
+      "موتور الإزاز",
+      "مكنة الازاز",
+      "window motor",
+      "window regulator"
+    ],
+    "rough_idle": [
+      "مش ممسكة سلانسيه",
+      "السلانسيه بيهبط",
+      "مبرجلة",
+      "برجلة",
+      "بتتلتل",
+      "هبدة في السلانسيه",
+      "بتتكتك على السلانسيه",
+      "rough idle",
+      "unstable idle"
+    ],
+    "slow_crank": [
+      "المرش بيدور ببطء",
+      "بتدور بتقل",
+      "الدوران تقيل",
+      "slow crank",
+      "cranking slowly"
+    ],
+    "smoke_from_bonnet": [
+      "دخان من الكبوت",
+      "دخان طالع من الكبوت",
+      "smoke from bonnet"
+    ],
+    "stall_at_idle": [
+      "بتموت في الزحمة",
+      "بتتخنق وتموت",
+      "بيموت أول ما أهدي",
+      "بيكتم ويموت",
+      "بتفصل وأنا واقف",
+      "stalls at idle",
+      "dies at idle"
+    ],
+    "stall_while_driving": [
+      "بتبطل وأنا سايق",
+      "بتقطع وتبطل",
+      "بتفصل خالص وأنا ماشي",
+      "المكنة بتقطع وتبطل",
+      "stalls while driving",
+      "cuts out"
+    ],
+    "steering_wander": [
+      "الطارة تلعب في إيدي",
+      "الدركسيون بيحدف",
+      "steering play"
+    ],
+    "temp_gauge_red": [
+      "المنطقة الحمرا",
+      "الحرارة وصلت لآخر العداد",
+      "لمبة السخونية قادت",
+      "temperature red zone"
+    ],
+    "transmission_overheat": [
+      "الفتيس بيسخن",
+      "لمبة حرارة الفتيس",
+      "حرارة الفتيس رافعة",
+      "transmission overheating"
+    ],
+    "weak_acceleration": [
+      "مش بتسحب",
+      "مابتسحبش",
+      "السحب ضعيف",
+      "سحبها قل",
+      "مش بتجمع",
+      "مابتجمعش",
+      "مابتجمعش سحب",
+      "العربية مخنوقة",
+      "فقدت عزمها",
+      "weak acceleration",
+      "poor acceleration",
+      "loss of power"
+    ],
+    "wheel_vibration": [
+      "رعشة في العجل",
+      "تنطيط في العجل",
+      "wheel vibration",
+      "wobble"
+    ],
+    "white_smoke": [
+      "دخان أبيض",
+      "دخنة بيضا",
+      "white smoke"
+    ],
+    "window_dead": [
+      "الشبابيك مابتنطقش",
+      "الكهرباء مابتصلش",
+      "زرار الإزاز مش شغال",
+      "الشبابيك قفشت",
+      "power window not working"
+    ],
+    "window_slow_or_stuck": [
+      "بيتحرك ببطء",
+      "بيعلق",
+      "بيطلع حتة",
+      "علق مفتوح",
+      "ساقط جوه الباب",
+      "window slow",
+      "window stuck"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "index_version": "3.0.0",
+  "schema_version": "3.0",
+  "kb_version": "2.5.0",
+  "kb_schema_version": "2.5",
+  "kb_fingerprint": "42c0268fba78441c",
+  "kb_approval_status": "UNVALIDATED_BY_MECHANIC",
+  "knowledge_filter_policy": "development",
+  "embedding_backend": "sentence_transformers",
+  "embedding_model": "paraphrase-multilingual-MiniLM-L12-v2",
+  "embedding_dimension": 384,
+  "document_count": 220,
+  "build_timestamp": "2026-08-14T16:23:32.864994+00:00"
+}

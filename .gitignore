@@ -1,0 +1,62 @@
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+
+# Python bytecode, tests and environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.venv/
+venv/
+
+# Frontend dependencies and generated builds
+node_modules/
+frontend/dist/
+frontend/.pnpm-install.*
+
+# Editors and operating-system metadata
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs, temporary files and local runtime output
+*.log
+*.tmp
+*.temp
+temp/
+tmp/
+.phase5-*.out
+.phase5-*.err
+data/voice_debug/
+data/voice_output/
+data/generated_audio/
+
+# Private or generated audio recordings
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.webm
+
+# Downloaded model and provider caches
+.cache/
+.huggingface/
+huggingface-cache/
+.whisper/
+whisper-cache/
+.model_cache/
+model_cache/
+data/models/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.gguf

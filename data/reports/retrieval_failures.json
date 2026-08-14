@@ -1,0 +1,72 @@
+[
+  {
+    "case_id": "EV001",
+    "query": "العربية بتنتش وأنا ماشي",
+    "category": "egyptian_arabic",
+    "expected_profile": "ENG_MISFIRE",
+    "predicted_profile": "ENG_STALL_WHILE_DRIVING",
+    "expected_family": "engine_performance",
+    "predicted_family": "engine_stalling",
+    "rank": 2
+  },
+  {
+    "case_id": "EV007",
+    "query": "العربية مبتدورش خالص",
+    "category": "egyptian_arabic",
+    "expected_profile": "START_NO_CRANK_SILENT",
+    "predicted_profile": "START_NO_CRANK_CLICK",
+    "expected_family": "starting",
+    "predicted_family": "starting",
+    "rank": 2
+  },
+  {
+    "case_id": "EV023",
+    "query": "في دخان طالع من تحت الكبوت",
+    "category": "red_flag",
+    "expected_profile": "COOL_SMOKE_FROM_BONNET",
+    "predicted_profile": "SMK_GENERAL",
+    "expected_family": "smell_smoke",
+    "predicted_family": "smell_smoke",
+    "rank": 2
+  },
+  {
+    "case_id": "EV037",
+    "query": "عصاية الفتيس تقيلة ومحجرة",
+    "category": "egyptian_arabic",
+    "expected_profile": "TRN_MANUAL_HARD_SHIFT",
+    "predicted_profile": "BRK_PEDAL_HARD",
+    "expected_family": "transmission",
+    "predicted_family": "brakes",
+    "rank": 2
+  },
+  {
+    "case_id": "EV042",
+    "query": "بسمع زنة من الباب والشباك مش بيتحرك",
+    "category": "egyptian_arabic",
+    "expected_profile": "WIN_MOTOR_HUM_NO_MOVE",
+    "predicted_profile": "WIN_DEAD",
+    "expected_family": "windows_accessories",
+    "predicted_family": "windows_accessories",
+    "rank": 2
+  },
+  {
+    "case_id": "EV053",
+    "query": "الشكمان بيطلع دخان أسود",
+    "category": "egyptian_arabic",
+    "expected_profile": "SMK_BLACK",
+    "predicted_profile": "SMK_GENERAL",
+    "expected_family": "smell_smoke",
+    "predicted_family": "smell_smoke",
+    "rank": 2
+  },
+  {
+    "case_id": "EV060",
+    "query": "لما بدوس الدبرياج العربية بتقف",
+    "category": "egyptian_arabic",
+    "expected_profile": "TRN_CLUTCH_PRESS_STALL",
+    "predicted_profile": "TRN_MANUAL_HARD_SHIFT",
+    "expected_family": "engine_stalling",
+    "predicted_family": "transmission",
+    "rank": 0
+  }
+]

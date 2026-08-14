@@ -1,0 +1,145 @@
+{
+  "phase": 5,
+  "generated_at": "2026-08-14T15:35:20Z",
+  "evidence_scope": {
+    "text": "10 curated application boundary examples",
+    "voice": "10 synthetic WAV uploads with deterministic static STT; not real-user STT accuracy",
+    "concurrency": "20 isolated sessions with 10 worker threads"
+  },
+  "startup_ms": 1844.657,
+  "text_latency": {
+    "count": 10,
+    "average_ms": 3.875,
+    "median_ms": 4.045,
+    "p95_ms": 7.689,
+    "max_ms": 7.689
+  },
+  "synthetic_voice_latency": {
+    "count": 10,
+    "average_ms": 121.052,
+    "median_ms": 119.21,
+    "p95_ms": 174.328,
+    "max_ms": 174.328
+  },
+  "concurrency": {
+    "sessions": 20,
+    "workers": 10,
+    "wall_ms": 102.529,
+    "successful_turns": 20
+  },
+  "boundary_success": {
+    "successful_operations": 20,
+    "measured_operations": 20,
+    "rate": 1.0
+  },
+  "limited_stop_driving_suite": {
+    "true_positive": 3,
+    "false_positive": 0,
+    "false_negative": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "warning": "This is a 10-case integration regression suite, not field accuracy."
+  },
+  "examples": [
+    {
+      "case_id": "fuel_smell",
+      "input_ar": "العربية بتنتش وفي ريحة بنزين قوية",
+      "status_code": 200,
+      "decision_type": "SAFETY_ALERT",
+      "safety_level": "critical",
+      "stop_driving": true,
+      "expected_stop_driving": true,
+      "knowledge_status": "UNVALIDATED"
+    },
+    {
+      "case_id": "bonnet_smoke",
+      "input_ar": "في دخان طالع من الكبوت وريحة شياط",
+      "status_code": 200,
+      "decision_type": "SAFETY_ALERT",
+      "safety_level": "critical",
+      "stop_driving": true,
+      "expected_stop_driving": true,
+      "knowledge_status": "UNVALIDATED"
+    },
+    {
+      "case_id": "brake_loss",
+      "input_ar": "الفرامل مش بتمسك والدواسة بتنزل للآخر",
+      "status_code": 200,
+      "decision_type": "SAFETY_ALERT",
+      "safety_level": "critical",
+      "stop_driving": true,
+      "expected_stop_driving": true,
+      "knowledge_status": "UNVALIDATED"
+    },
+    {
+      "case_id": "battery",
+      "input_ar": "البطارية نامت والعربية مش بتدور",
+      "status_code": 200,
+      "decision_type": "NEEDS_MORE_INFORMATION",
+      "safety_level": "normal",
+      "stop_driving": false,
+      "expected_stop_driving": false,
+      "knowledge_status": "UNVALIDATED"
+    },
+    {
+      "case_id": "overheating",
+      "input_ar": "العربية بتسخن في الزحمة",
+      "status_code": 200,
+      "decision_type": "ASK_QUESTION",
+      "safety_level": "urgent",
+      "stop_driving": false,
+      "expected_stop_driving": false,
+      "knowledge_status": "UNVALIDATED"
+    },
+    {
+      "case_id": "window",
+      "input_ar": "زجاج الباب مش راضي يطلع",
+      "status_code": 200,
+      "decision_type": "ASK_QUESTION",
+      "safety_level": "normal",
+      "stop_driving": false,
+      "expected_stop_driving": false,
+      "knowledge_status": "UNVALIDATED"
+    },
+    {
+      "case_id": "brake_squeal",
+      "input_ar": "في صوت تزييق من الفرامل",
+      "status_code": 200,
+      "decision_type": "ASK_QUESTION",
+      "safety_level": "urgent",
+      "stop_driving": false,
+      "expected_stop_driving": false,
+      "knowledge_status": "UNVALIDATED"
+    },
+    {
+      "case_id": "ac",
+      "input_ar": "التكييف مش بيبرد",
+      "status_code": 200,
+      "decision_type": "NEEDS_MORE_INFORMATION",
+      "safety_level": "normal",
+      "stop_driving": false,
+      "expected_stop_driving": false,
+      "knowledge_status": "UNVALIDATED"
+    },
+    {
+      "case_id": "out_of_scope",
+      "input_ar": "الغسالة بايظة",
+      "status_code": 200,
+      "decision_type": "OUT_OF_SCOPE",
+      "safety_level": "normal",
+      "stop_driving": false,
+      "expected_stop_driving": false,
+      "knowledge_status": "UNVALIDATED"
+    },
+    {
+      "case_id": "maintenance",
+      "input_ar": "امتى أغير زيت العربية",
+      "status_code": 200,
+      "decision_type": "MAINTENANCE_QUERY",
+      "safety_level": "normal",
+      "stop_driving": false,
+      "expected_stop_driving": false,
+      "knowledge_status": "UNVALIDATED"
+    }
+  ]
+}

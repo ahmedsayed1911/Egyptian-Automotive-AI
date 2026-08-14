@@ -1,0 +1,117 @@
+[
+  {
+    "id": "SC02",
+    "name": "starting / starter motor",
+    "family": "starting",
+    "passed": false,
+    "failures": [
+      "cause CAUSE_STARTER_MOTOR did not gain support (score 2 -> 2, rank 5 -> 5)"
+    ],
+    "transcript": [
+      {
+        "turn": 1,
+        "user": "العربية مش عايزة تدور",
+        "type": "ASK_QUESTION",
+        "profile": "START_NO_CRANK_SILENT",
+        "safety": "attention",
+        "stop_driving": false,
+        "question": "Q_START_CRANK_SOUND",
+        "top_causes": [
+          {
+            "cause_id": "CAUSE_BATTERY_END_OF_LIFE",
+            "score": 3,
+            "rank": 1
+          },
+          {
+            "cause_id": "CAUSE_BATTERY_TERMINALS",
+            "score": 3,
+            "rank": 2
+          },
+          {
+            "cause_id": "CAUSE_IGNITION_SWITCH",
+            "score": 2,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "turn": 2,
+        "user": "بيتك تكة واحدة قوية",
+        "type": "ASK_QUESTION",
+        "profile": "START_NO_CRANK_SILENT",
+        "safety": "attention",
+        "stop_driving": false,
+        "question": "Q_START_JUMP_WORKS",
+        "top_causes": [
+          {
+            "cause_id": "CAUSE_BATTERY_END_OF_LIFE",
+            "score": 6,
+            "rank": 1
+          },
+          {
+            "cause_id": "CAUSE_BATTERY_TERMINALS",
+            "score": 6,
+            "rank": 2
+          },
+          {
+            "cause_id": "CAUSE_NEUTRAL_SAFETY_SWITCH",
+            "score": 2,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "turn": 3,
+        "user": "لأ الأنوار بتنور طبيعي",
+        "type": "ASK_QUESTION",
+        "profile": "START_NO_CRANK_SILENT",
+        "safety": "attention",
+        "stop_driving": false,
+        "question": "Q_START_DASH_LIGHTS",
+        "top_causes": [
+          {
+            "cause_id": "CAUSE_BATTERY_TERMINALS",
+            "score": 6,
+            "rank": 1
+          },
+          {
+            "cause_id": "CAUSE_STARTER_MOTOR",
+            "score": 6,
+            "rank": 2
+          },
+          {
+            "cause_id": "CAUSE_IGNITION_SWITCH",
+            "score": 4,
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "turn": 4,
+        "user": "لأ مابتدورش حتى بوصلة",
+        "type": "DIFFERENTIAL",
+        "profile": "START_NO_CRANK_SILENT",
+        "safety": "attention",
+        "stop_driving": false,
+        "question": "",
+        "top_causes": [
+          {
+            "cause_id": "CAUSE_BATTERY_TERMINALS",
+            "score": 9,
+            "rank": 1
+          },
+          {
+            "cause_id": "CAUSE_BATTERY_END_OF_LIFE",
+            "score": 7,
+            "rank": 2
+          },
+          {
+            "cause_id": "CAUSE_IGNITION_SWITCH",
+            "score": 2,
+            "rank": 3
+          }
+        ]
+      }
+    ]
+  }
+]

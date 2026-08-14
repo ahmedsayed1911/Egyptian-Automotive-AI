@@ -1,0 +1,40 @@
+{
+  "evidence_type": "SYNTHETIC_AUDIO",
+  "input_tts_provider": "edge-tts/ar-EG-SalmaNeural",
+  "stt_backend": "faster-whisper",
+  "stt_model": "large-v3",
+  "device_compute_type": "cuda/float16",
+  "response_tts_backend": "windows-system-speech",
+  "samples": 29,
+  "base_utterances": 17,
+  "conditions": {
+    "clean": 17,
+    "low_background_noise": 4,
+    "moderate_background_noise": 4,
+    "low_volume": 4
+  },
+  "wer": 0.09434,
+  "cer": 0.025896,
+  "automotive_concept_recall": 1.0,
+  "automotive_concept_precision": 1.0,
+  "red_flag_preservation_recall": 1.0,
+  "critical_red_flag_preservation_recall": 1.0,
+  "negation_preservation_accuracy": 1.0,
+  "short_answer_intent_accuracy": 1.0,
+  "diagnostic_profile_preservation": 1.0,
+  "diagnostic_safety_preservation": 1.0,
+  "benign_non_escalation_accuracy": 1.0,
+  "response_audio_success": 1.0,
+  "average_input_tts_generation_latency_ms": 661.448,
+  "average_preprocessing_latency_ms": 16.505,
+  "average_stt_latency_ms": 403.791,
+  "stt_real_time_factor": 0.127,
+  "average_diagnostic_latency_ms": 7.022,
+  "average_tts_latency_ms": 724.218,
+  "average_end_to_end_latency_ms": 1247.467,
+  "failures": 0,
+  "limitations": [
+    "Synthetic TTS audio is not representative of real users.",
+    "The response TTS voice installed on this machine is English, so Arabic quality is not claimed."
+  ]
+}

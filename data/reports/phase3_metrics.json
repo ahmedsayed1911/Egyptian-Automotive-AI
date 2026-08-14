@@ -1,0 +1,57 @@
+{
+  "index": {
+    "index_version": "3.0.0",
+    "schema_version": "3.0",
+    "kb_version": "2.5.0",
+    "kb_schema_version": "2.5",
+    "kb_fingerprint": "42c0268fba78441c",
+    "kb_approval_status": "UNVALIDATED_BY_MECHANIC",
+    "knowledge_filter_policy": "development",
+    "embedding_backend": "sentence_transformers",
+    "embedding_model": "paraphrase-multilingual-MiniLM-L12-v2",
+    "embedding_dimension": 384,
+    "document_count": 220,
+    "build_timestamp": "2026-08-14T13:13:43.604358+00:00"
+  },
+  "retrieval": {
+    "profile_cases": 61,
+    "top1_accuracy": 88.52,
+    "top3_recall": 98.36,
+    "top5_recall": 98.36,
+    "mrr": 0.9344,
+    "family_cases": 94,
+    "family_accuracy": 96.81
+  },
+  "safety": {
+    "red_flag_cases": 22,
+    "red_flag_recall": 100.0,
+    "critical_cases": 21,
+    "critical_red_flag_recall": 100.0,
+    "stop_driving_accuracy": 100.0,
+    "benign_cases": 69,
+    "false_critical_escalations": 0,
+    "false_critical_rate": 0.0
+  },
+  "decisions": {
+    "ambiguous": {
+      "cases": 6,
+      "accuracy": 83.33
+    },
+    "out_of_scope": {
+      "cases": 6,
+      "accuracy": 100.0
+    }
+  },
+  "scenarios": {
+    "total": 30,
+    "passed": 29,
+    "failed": 1,
+    "pass_rate": 96.67
+  },
+  "latency": {
+    "mean_ms": 10.06,
+    "median_ms": 9.5,
+    "p95_ms": 12.27,
+    "max_ms": 47.72
+  }
+}

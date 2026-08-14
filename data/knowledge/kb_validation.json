@@ -1,0 +1,37 @@
+{
+  "coverage": {
+    "symptoms_expected": 220,
+    "symptoms_covered": 220,
+    "coverage_pct": 100.0,
+    "symptoms_missing_causes": 0,
+    "symptoms_missing_questions": 0,
+    "symptoms_missing_checks": 0,
+    "symptoms_missing_actions": 0,
+    "total_cause_mappings": 1273,
+    "avg_causes_per_symptom": 5.79,
+    "avg_questions_per_symptom": 4.88,
+    "avg_checks_per_symptom": 3.3,
+    "distinct_causes_used": 101,
+    "distinct_families": 13,
+    "safety_critical_symptoms": 14,
+    "stop_driving_symptoms": 14,
+    "automated_review": {
+      "entries_reviewed": 220,
+      "by_status": {
+        "AUTO_VALIDATED": 77,
+        "MECHANIC_CONFIRMATION_REQUIRED": 96,
+        "PLAUSIBLE_NEEDS_MECHANIC": 47
+      },
+      "by_issue": {
+        "CAUSE_COMPONENT_DUPLICATE": 55,
+        "CAUSE_RANKING_WIDE": 36,
+        "CAUSE_RANKING_FLAT": 6
+      },
+      "requiring_mechanic": 220,
+      "approved": 0,
+      "blocking": 0
+    },
+    "red_flags": 12
+  },
+  "issues": {}
+}

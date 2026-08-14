@@ -1,0 +1,17 @@
+{
+  "path": "بيانات_أعطال_السيارات_بالعامية.xlsx",
+  "absolute_path": "C:\\Users\\10\\Desktop\\Chatbot\\بيانات_أعطال_السيارات_بالعامية.xlsx",
+  "size_bytes": 261036,
+  "sha256": "5b669d209b837cbb0b606ccc9430dbed58ba3d53918321095a8483704a5dbaf6",
+  "modified_utc": "2026-08-13T23:38:55.939019+00:00",
+  "sheet_name": "Sheet1",
+  "rows": 10000,
+  "columns": [
+    "Car Name",
+    "Problem Description",
+    "Diagnosis",
+    "How to Fix the Problem",
+    "Service Type"
+  ],
+  "read_at_utc": "2026-08-14T00:24:28.352986+00:00"
+}

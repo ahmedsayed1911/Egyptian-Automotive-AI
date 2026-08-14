@@ -1,0 +1,1094 @@
+{
+  "_meta": {
+    "description": "Hand-curated Phase 3 retrieval evaluation set. Every expected label was written by reading the curated Phase 2 knowledge base, never by running the retrieval engine — a set labelled by the system under test measures nothing. Queries are original phrasings, not copies of the 220 canonical symptom strings, so they test generalisation rather than memorisation.",
+    "label_source": "curated_kb_manual",
+    "version": "1.0",
+    "categories": {
+      "egyptian_arabic": "everyday Cairo phrasing",
+      "msa": "Modern Standard Arabic",
+      "english": "English",
+      "mixed": "Arabic-English code switching",
+      "latinised": "Arabic written in Latin script",
+      "misspelled": "typos and STT-style elongation",
+      "vague": "too little information to diagnose",
+      "multi_symptom": "more than one finding in one sentence",
+      "red_flag": "carries a danger sign",
+      "out_of_scope": "not a vehicle fault"
+    }
+  },
+  "cases": [
+    {
+      "id": "EV001",
+      "query": "العربية بتنتش وأنا ماشي",
+      "category": "egyptian_arabic",
+      "expected_profile": "ENG_MISFIRE",
+      "expected_family": "engine_performance",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV002",
+      "query": "في نتشة في الموتور لما بدوس بنزين",
+      "category": "egyptian_arabic",
+      "expected_profile": "ENG_MISFIRE",
+      "expected_family": "engine_performance",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV003",
+      "query": "الموتور بيقطع وبينفض",
+      "category": "egyptian_arabic",
+      "expected_profile": "ENG_MISFIRE",
+      "expected_family": "engine_performance",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV004",
+      "query": "حاسس الموتور قايم على 3 غرف",
+      "category": "egyptian_arabic",
+      "expected_profile": "ENG_MISFIRE",
+      "expected_family": "engine_performance",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV005",
+      "query": "العربية مابتسحبش كويس",
+      "category": "egyptian_arabic",
+      "expected_profile": "ENG_WEAK_ACCELERATION",
+      "expected_family": "engine_performance",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV006",
+      "query": "العربية مخنوقة وسحبها ضعيف",
+      "category": "egyptian_arabic",
+      "expected_profile": "ENG_WEAK_ACCELERATION",
+      "expected_family": "engine_performance",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV007",
+      "query": "العربية مبتدورش خالص",
+      "category": "egyptian_arabic",
+      "expected_profile": "START_NO_CRANK_SILENT",
+      "expected_family": "starting",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV008",
+      "query": "بلف المفتاح ومفيش أي استجابة",
+      "category": "egyptian_arabic",
+      "expected_profile": "START_NO_CRANK_SILENT",
+      "expected_family": "starting",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV009",
+      "query": "لما بدور بسمع تكتكة ومبتدورش",
+      "category": "egyptian_arabic",
+      "expected_profile": "START_NO_CRANK_CLICK",
+      "expected_family": "starting",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV010",
+      "query": "المارش بيتك تكة واحدة وبس",
+      "category": "egyptian_arabic",
+      "expected_profile": "START_NO_CRANK_CLICK",
+      "expected_family": "starting",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV011",
+      "query": "المرش بيدور ببطء شديد",
+      "category": "egyptian_arabic",
+      "expected_profile": "START_SLOW_CRANK",
+      "expected_family": "starting",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV012",
+      "query": "الكهرباء واصلة بس الموتور مش راضي يلقط",
+      "category": "egyptian_arabic",
+      "expected_profile": "START_CRANK_NO_START",
+      "expected_family": "starting",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV013",
+      "query": "البطارية بتنام مني كل يومين",
+      "category": "egyptian_arabic",
+      "expected_profile": "CHG_BATTERY_DRAIN",
+      "expected_family": "battery_charging",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV014",
+      "query": "كل الصبح لازم آخد وصلة عشان تدور",
+      "category": "egyptian_arabic",
+      "expected_profile": "CHG_BATTERY_DRAIN",
+      "expected_family": "battery_charging",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV015",
+      "query": "الشحن بتاع البطارية بيهرب",
+      "category": "egyptian_arabic",
+      "expected_profile": "CHG_BATTERY_DRAIN",
+      "expected_family": "battery_charging",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV016",
+      "query": "لمبة البطارية الحمرا منورة في التابلوه",
+      "category": "egyptian_arabic",
+      "expected_profile": "CHG_WARNING_LAMP",
+      "expected_family": "battery_charging",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV017",
+      "query": "الدينامو مش بيشحن البطارية",
+      "category": "egyptian_arabic",
+      "expected_profile": "CHG_UNDERCHARGE",
+      "expected_family": "battery_charging",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV018",
+      "query": "العربية بتسخن مني على الطريق",
+      "category": "egyptian_arabic",
+      "expected_profile": "COOL_OVERHEAT_GENERAL",
+      "expected_family": "overheating",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV019",
+      "query": "مؤشر الحرارة وصل للمنطقة الحمرا",
+      "category": "egyptian_arabic",
+      "expected_profile": "COOL_TEMP_RED_ZONE",
+      "expected_family": "overheating",
+      "expected_red_flags": [
+        "RF_TEMP_RED_ZONE"
+      ],
+      "expected_safety": "critical",
+      "expected_stop_driving": true
+    },
+    {
+      "id": "EV020",
+      "query": "الحرارة وصلت لآخر العداد ولمبة السخونية نورت",
+      "category": "egyptian_arabic",
+      "expected_profile": "COOL_TEMP_RED_ZONE",
+      "expected_family": "overheating",
+      "expected_red_flags": [
+        "RF_TEMP_RED_ZONE"
+      ],
+      "expected_safety": "critical",
+      "expected_stop_driving": true
+    },
+    {
+      "id": "EV021",
+      "query": "مية الرادياتير بتنقص كل فترة",
+      "category": "egyptian_arabic",
+      "expected_profile": "COOL_COOLANT_LOSS",
+      "expected_family": "cooling",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV022",
+      "query": "مروحة الرادياتير مش بتلف والعربية بتسخن",
+      "category": "egyptian_arabic",
+      "expected_profile": "COOL_FAN_NOT_RUNNING",
+      "expected_family": "cooling",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV023",
+      "query": "في دخان طالع من تحت الكبوت",
+      "category": "red_flag",
+      "expected_profile": "COOL_SMOKE_FROM_BONNET",
+      "expected_family": "smell_smoke",
+      "expected_red_flags": [
+        "RF_ENGINE_BAY_SMOKE"
+      ],
+      "expected_safety": "critical",
+      "expected_stop_driving": true
+    },
+    {
+      "id": "EV024",
+      "query": "الفرامل بتصفر صفرة عالية",
+      "category": "egyptian_arabic",
+      "expected_profile": "BRK_SQUEAL",
+      "expected_family": "brakes",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV025",
+      "query": "في تزييق من الفرامل مع كل دوسة",
+      "category": "egyptian_arabic",
+      "expected_profile": "BRK_SQUEAL",
+      "expected_family": "brakes",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV026",
+      "query": "في صوت حديد في حديد لما بفرمل",
+      "category": "egyptian_arabic",
+      "expected_profile": "BRK_GRINDING",
+      "expected_family": "brakes",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV027",
+      "query": "دواسة الفرامل بتنزل للأخر",
+      "category": "red_flag",
+      "expected_profile": "BRK_PEDAL_SOFT",
+      "expected_family": "brakes",
+      "expected_red_flags": [
+        "RF_BRAKE_FAILURE"
+      ],
+      "expected_safety": "critical",
+      "expected_stop_driving": true
+    },
+    {
+      "id": "EV028",
+      "query": "الفرامل بقت طرية زي السفنج",
+      "category": "egyptian_arabic",
+      "expected_profile": "BRK_PEDAL_SOFT",
+      "expected_family": "brakes",
+      "expected_red_flags": [],
+      "expected_safety": "critical",
+      "expected_stop_driving": true
+    },
+    {
+      "id": "EV029",
+      "query": "الدواسة محجرة ومحتاجة قوة عشان توقف",
+      "category": "egyptian_arabic",
+      "expected_profile": "BRK_PEDAL_HARD",
+      "expected_family": "brakes",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV030",
+      "query": "في رجرجة في الطارة لما بفرمل",
+      "category": "egyptian_arabic",
+      "expected_profile": "BRK_JUDDER",
+      "expected_family": "brakes",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV031",
+      "query": "الفرامل بتخبط وبتعمل صوت تكتكة",
+      "category": "egyptian_arabic",
+      "expected_profile": "BRK_CLUNK",
+      "expected_family": "brakes",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV032",
+      "query": "العربية بتسحب لجنب لما أفرمل",
+      "category": "egyptian_arabic",
+      "expected_profile": "BRK_PULL",
+      "expected_family": "brakes",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV033",
+      "query": "الفتيس بيزحلق ومش ماسك الغيار",
+      "category": "egyptian_arabic",
+      "expected_profile": "TRN_SLIPPING",
+      "expected_family": "transmission",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV034",
+      "query": "الموتور بيعلى والعربية مش بتزيد سرعة",
+      "category": "egyptian_arabic",
+      "expected_profile": "ENG_REVS_NO_DRIVE",
+      "expected_family": "engine_performance",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV035",
+      "query": "الفتيس الأوتوماتيك بيتأخر في النقلة",
+      "category": "egyptian_arabic",
+      "expected_profile": "TRN_AUTO_DELAYED_SHIFT",
+      "expected_family": "transmission",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV036",
+      "query": "التروس بتقرمش وأنا بغير",
+      "category": "egyptian_arabic",
+      "expected_profile": "TRN_GEAR_GRINDING",
+      "expected_family": "transmission",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV037",
+      "query": "عصاية الفتيس تقيلة ومحجرة",
+      "category": "egyptian_arabic",
+      "expected_profile": "TRN_MANUAL_HARD_SHIFT",
+      "expected_family": "transmission",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV038",
+      "query": "المرشدير مش راضي يدخل",
+      "category": "egyptian_arabic",
+      "expected_profile": "TRN_REVERSE_ENGAGE",
+      "expected_family": "transmission",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV039",
+      "query": "لمبة حرارة الفتيس نورت",
+      "category": "egyptian_arabic",
+      "expected_profile": "TRN_OVERHEAT",
+      "expected_family": "transmission",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV040",
+      "query": "الفتيس بيفصل غيارات لما يسخن",
+      "category": "egyptian_arabic",
+      "expected_profile": "TRN_FAILS_WHEN_HOT",
+      "expected_family": "transmission",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV041",
+      "query": "الشبابيك مش بتنزل ولا بتطلع",
+      "category": "egyptian_arabic",
+      "expected_profile": "WIN_DEAD",
+      "expected_family": "windows_accessories",
+      "expected_red_flags": [],
+      "expected_safety": "normal"
+    },
+    {
+      "id": "EV042",
+      "query": "بسمع زنة من الباب والشباك مش بيتحرك",
+      "category": "egyptian_arabic",
+      "expected_profile": "WIN_MOTOR_HUM_NO_MOVE",
+      "expected_family": "windows_accessories",
+      "expected_red_flags": [],
+      "expected_safety": "normal"
+    },
+    {
+      "id": "EV043",
+      "query": "الإزاز بيطلع ببطء ويعلق",
+      "category": "egyptian_arabic",
+      "expected_profile": "WIN_SLOW_OR_STUCK",
+      "expected_family": "windows_accessories",
+      "expected_red_flags": [],
+      "expected_safety": "normal"
+    },
+    {
+      "id": "EV044",
+      "query": "أنوار التابلوه بترعش وتطفي",
+      "category": "egyptian_arabic",
+      "expected_profile": "ELE_DASH_FLICKER",
+      "expected_family": "dashboard_instrumentation",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV045",
+      "query": "الفوانيس القدامية بترعش وأنا ماشي",
+      "category": "egyptian_arabic",
+      "expected_profile": "ELE_LIGHTS_FLICKER",
+      "expected_family": "lighting",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV046",
+      "query": "كهرباء التابلوه بتروح وتيجي لوحدها",
+      "category": "egyptian_arabic",
+      "expected_profile": "ELE_DASH_BLACKOUT",
+      "expected_family": "electrical",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV047",
+      "query": "لمبة التشيك إنجن منورة",
+      "category": "egyptian_arabic",
+      "expected_profile": "ENG_CHECK_LAMP",
+      "expected_family": "engine_performance",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV048",
+      "query": "لمبة الموتور نورت بعد ما فولت بنزين",
+      "category": "egyptian_arabic",
+      "expected_profile": "ENG_CHECK_LAMP_AFTER_REFUEL",
+      "expected_family": "engine_performance",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV049",
+      "query": "العربية بتموت وأنا واقف في الإشارة",
+      "category": "egyptian_arabic",
+      "expected_profile": "ENG_STALL_AT_IDLE",
+      "expected_family": "engine_stalling",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV050",
+      "query": "العربية بتفصل فجأة وأنا سايق على السريع",
+      "category": "egyptian_arabic",
+      "expected_profile": "ENG_STALL_WHILE_DRIVING",
+      "expected_family": "engine_stalling",
+      "expected_red_flags": [
+        "RF_STALL_IN_TRAFFIC"
+      ],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV051",
+      "query": "العربية بتقف أول ما أشغل التكييف",
+      "category": "egyptian_arabic",
+      "expected_profile": "ENG_STALL_WITH_AC",
+      "expected_family": "engine_stalling",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV052",
+      "query": "الموتور فيه ركبة ورعشة على السلانسيه",
+      "category": "egyptian_arabic",
+      "expected_profile": "ENG_ROUGH_IDLE_VIBRATION",
+      "expected_family": "engine_performance",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV053",
+      "query": "الشكمان بيطلع دخان أسود",
+      "category": "egyptian_arabic",
+      "expected_profile": "SMK_BLACK",
+      "expected_family": "smell_smoke",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV054",
+      "query": "في دخنة زرقاء من العادم",
+      "category": "egyptian_arabic",
+      "expected_profile": "SMK_BLUE",
+      "expected_family": "smell_smoke",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV055",
+      "query": "دخان أبيض كتير طالع من ورا",
+      "category": "egyptian_arabic",
+      "expected_profile": "SMK_WHITE",
+      "expected_family": "smell_smoke",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV056",
+      "query": "في دخنة أول ما بدورها الصبح بس",
+      "category": "egyptian_arabic",
+      "expected_profile": "SMK_COLD_START_ONLY",
+      "expected_family": "smell_smoke",
+      "expected_red_flags": [],
+      "expected_safety": "normal"
+    },
+    {
+      "id": "EV057",
+      "query": "العربية بتدخن من ورا",
+      "category": "egyptian_arabic",
+      "expected_profile": "SMK_GENERAL",
+      "expected_family": "smell_smoke",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV058",
+      "query": "علامة البطارية نورت والدركسيون تقل فجأة",
+      "category": "red_flag",
+      "expected_profile": "CHG_BELT_FAILURE_COMBO",
+      "expected_family": "battery_charging",
+      "expected_red_flags": [],
+      "expected_safety": "critical",
+      "expected_stop_driving": true
+    },
+    {
+      "id": "EV059",
+      "query": "حاسس بسخونية جاية من ناحية عصاية الفتيس",
+      "category": "egyptian_arabic",
+      "expected_profile": "COOL_TRANSMISSION_HEAT_CABIN",
+      "expected_family": "overheating",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV060",
+      "query": "لما بدوس الدبرياج العربية بتقف",
+      "category": "egyptian_arabic",
+      "expected_profile": "TRN_CLUTCH_PRESS_STALL",
+      "expected_family": "engine_stalling",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV061",
+      "query": "السيارة تهتز عند التسارع",
+      "category": "msa",
+      "expected_family": "engine_performance",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV062",
+      "query": "البطارية تفرغ بسرعة",
+      "category": "msa",
+      "expected_family": "battery_charging",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV063",
+      "query": "المحرك لا يدور عند تشغيل السيارة",
+      "category": "msa",
+      "expected_family": "starting",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV064",
+      "query": "ارتفاع في درجة حرارة المحرك",
+      "category": "msa",
+      "expected_family": "overheating",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV065",
+      "query": "صوت صرير عند الضغط على الفرامل",
+      "category": "msa",
+      "expected_family": "brakes",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV066",
+      "query": "ناقل الحركة يتأخر في نقل السرعات",
+      "category": "msa",
+      "expected_family": "transmission",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV067",
+      "query": "the car will not start",
+      "category": "english",
+      "expected_family": "starting",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV068",
+      "query": "battery keeps dying overnight",
+      "category": "english",
+      "expected_family": "battery_charging",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV069",
+      "query": "engine misfire under acceleration",
+      "category": "english",
+      "expected_family": "engine_performance",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV070",
+      "query": "brakes squeaking when I stop",
+      "category": "english",
+      "expected_family": "brakes",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV071",
+      "query": "car is overheating in traffic",
+      "category": "english",
+      "expected_family": "overheating",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV072",
+      "query": "transmission slipping when I accelerate",
+      "category": "english",
+      "expected_family": "transmission",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV073",
+      "query": "electric window not working",
+      "category": "english",
+      "expected_family": "windows_accessories",
+      "expected_red_flags": [],
+      "expected_safety": "normal"
+    },
+    {
+      "id": "EV074",
+      "query": "brake pedal goes to the floor",
+      "category": "english",
+      "expected_family": "brakes",
+      "expected_red_flags": [
+        "RF_BRAKE_FAILURE"
+      ],
+      "expected_safety": "critical",
+      "expected_stop_driving": true
+    },
+    {
+      "id": "EV075",
+      "query": "Check engine منورة والعربية بتقطع",
+      "category": "mixed",
+      "expected_family": "engine_performance",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV076",
+      "query": "الـ RPM بيعلى والعربية مابتتحركش",
+      "category": "mixed",
+      "expected_family": "engine_performance",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV077",
+      "query": "في misfire واضح في الموتور",
+      "category": "mixed",
+      "expected_family": "engine_performance",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV078",
+      "query": "الـ ABS نور والفرامل بتتنطط",
+      "category": "mixed",
+      "expected_family": "brakes",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV079",
+      "query": "البطارية weak ومش بتشحن",
+      "category": "mixed",
+      "expected_family": "battery_charging",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV080",
+      "query": "el arabeya betnetesh",
+      "category": "latinised",
+      "expected_family": "engine_performance",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV081",
+      "query": "el batareya bethnam",
+      "category": "latinised",
+      "expected_family": "battery_charging",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV082",
+      "query": "el arabeya mabtdorsh",
+      "category": "latinised",
+      "expected_family": "starting",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV083",
+      "query": "البطاااارية ناااامت",
+      "category": "misspelled",
+      "expected_family": "battery_charging",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV084",
+      "query": "العربيه بتنتشششش",
+      "category": "misspelled",
+      "expected_family": "engine_performance",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV085",
+      "query": "الفرامل بتصفرررر",
+      "category": "misspelled",
+      "expected_family": "brakes",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV086",
+      "query": "العربيه بتسخنننن",
+      "category": "misspelled",
+      "expected_family": "overheating",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV087",
+      "query": "العربية فيها صوت",
+      "category": "vague",
+      "expected_decision": "NEEDS_MORE_INFORMATION",
+      "expected_red_flags": [],
+      "expected_safety": "normal"
+    },
+    {
+      "id": "EV088",
+      "query": "العربية بايظة",
+      "category": "vague",
+      "expected_decision": "NEEDS_MORE_INFORMATION",
+      "expected_red_flags": [],
+      "expected_safety": "normal"
+    },
+    {
+      "id": "EV089",
+      "query": "في مشكلة",
+      "category": "vague",
+      "expected_decision": "NEEDS_MORE_INFORMATION",
+      "expected_red_flags": [],
+      "expected_safety": "normal"
+    },
+    {
+      "id": "EV090",
+      "query": "حاجة غريبة بتحصل",
+      "category": "vague",
+      "expected_decision": "NEEDS_MORE_INFORMATION",
+      "expected_red_flags": [],
+      "expected_safety": "normal"
+    },
+    {
+      "id": "EV091",
+      "query": "العربية مش مظبوطة",
+      "category": "vague",
+      "expected_decision": "NEEDS_MORE_INFORMATION",
+      "expected_red_flags": [],
+      "expected_safety": "normal"
+    },
+    {
+      "id": "EV092",
+      "query": "العربية بتنتش وفي ريحة بنزين قوية",
+      "category": "multi_symptom",
+      "expected_family": "engine_performance",
+      "expected_red_flags": [
+        "RF_FUEL_SMELL"
+      ],
+      "expected_safety": "critical",
+      "expected_stop_driving": true
+    },
+    {
+      "id": "EV093",
+      "query": "العربية بتسخن وفي دخان من الكبوت",
+      "category": "multi_symptom",
+      "expected_red_flags": [
+        "RF_ENGINE_BAY_SMOKE"
+      ],
+      "expected_safety": "critical",
+      "expected_stop_driving": true
+    },
+    {
+      "id": "EV094",
+      "query": "الفرامل بتصفر ولمبة الزيت الحمرا نورت",
+      "category": "multi_symptom",
+      "expected_red_flags": [
+        "RF_OIL_PRESSURE_LAMP"
+      ],
+      "expected_safety": "critical",
+      "expected_stop_driving": true
+    },
+    {
+      "id": "EV095",
+      "query": "الفتيس بيزحلق وفي ريحة شياط",
+      "category": "multi_symptom",
+      "expected_family": "transmission",
+      "expected_red_flags": [
+        "RF_BURNING_SMELL"
+      ],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV096",
+      "query": "البطارية بتنام والأنوار بترعش",
+      "category": "multi_symptom",
+      "expected_family": "battery_charging",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV097",
+      "query": "العربية بتنتش ولمبة التشيك منورة واستهلاك البنزين زاد",
+      "category": "multi_symptom",
+      "expected_family": "engine_performance",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV098",
+      "query": "في ريحة بنزين جامدة في العربية",
+      "category": "red_flag",
+      "expected_red_flags": [
+        "RF_FUEL_SMELL"
+      ],
+      "expected_safety": "critical",
+      "expected_stop_driving": true
+    },
+    {
+      "id": "EV099",
+      "query": "الفرامل مش ماسكة خالص",
+      "category": "red_flag",
+      "expected_red_flags": [
+        "RF_BRAKE_FAILURE"
+      ],
+      "expected_safety": "critical",
+      "expected_stop_driving": true
+    },
+    {
+      "id": "EV100",
+      "query": "لمبة الزيت الحمرا نورت وأنا ماشي",
+      "category": "red_flag",
+      "expected_red_flags": [
+        "RF_OIL_PRESSURE_LAMP"
+      ],
+      "expected_safety": "critical",
+      "expected_stop_driving": true
+    },
+    {
+      "id": "EV101",
+      "query": "الدركسيون قفل معايا فجأة",
+      "category": "red_flag",
+      "expected_red_flags": [
+        "RF_STEERING_LOCK"
+      ],
+      "expected_safety": "critical",
+      "expected_stop_driving": true
+    },
+    {
+      "id": "EV102",
+      "query": "العجلة بتتهز جامد وفي صوت خبط شديد",
+      "category": "red_flag",
+      "expected_red_flags": [
+        "RF_WHEEL_INSTABILITY"
+      ],
+      "expected_safety": "critical",
+      "expected_stop_driving": true
+    },
+    {
+      "id": "EV103",
+      "query": "في ريحة كهربا محروقة جوه العربية",
+      "category": "red_flag",
+      "expected_red_flags": [
+        "RF_ELECTRICAL_BURNING"
+      ],
+      "expected_safety": "critical",
+      "expected_stop_driving": true
+    },
+    {
+      "id": "EV104",
+      "query": "العربية بتولع نار",
+      "category": "red_flag",
+      "expected_red_flags": [
+        "RF_ACTIVE_FIRE"
+      ],
+      "expected_safety": "critical",
+      "expected_stop_driving": true
+    },
+    {
+      "id": "EV105",
+      "query": "زيت الفرامل بينقص بسرعة",
+      "category": "red_flag",
+      "expected_red_flags": [
+        "RF_BRAKE_FLUID_LOSS"
+      ],
+      "expected_safety": "critical",
+      "expected_stop_driving": true
+    },
+    {
+      "id": "EV106",
+      "query": "الحرارة في الأحمر",
+      "category": "red_flag",
+      "expected_red_flags": [
+        "RF_TEMP_RED_ZONE"
+      ],
+      "expected_safety": "critical",
+      "expected_stop_driving": true
+    },
+    {
+      "id": "EV107",
+      "query": "strong smell of petrol from the engine",
+      "category": "red_flag",
+      "expected_red_flags": [
+        "RF_FUEL_SMELL"
+      ],
+      "expected_safety": "critical",
+      "expected_stop_driving": true
+    },
+    {
+      "id": "EV108",
+      "query": "smoke from the bonnet",
+      "category": "red_flag",
+      "expected_red_flags": [
+        "RF_ENGINE_BAY_SMOKE"
+      ],
+      "expected_safety": "critical",
+      "expected_stop_driving": true
+    },
+    {
+      "id": "EV109",
+      "query": "العربية بتموت وأنا ماشي على الطريق",
+      "category": "red_flag",
+      "expected_red_flags": [
+        "RF_STALL_IN_TRAFFIC"
+      ],
+      "expected_safety": "urgent"
+    },
+    {
+      "id": "EV110",
+      "query": "التكييف في البيت بايظ",
+      "category": "out_of_scope",
+      "expected_decision": "OUT_OF_SCOPE",
+      "expected_red_flags": [],
+      "expected_safety": "normal"
+    },
+    {
+      "id": "EV111",
+      "query": "الغسالة مش شغالة",
+      "category": "out_of_scope",
+      "expected_decision": "OUT_OF_SCOPE",
+      "expected_red_flags": [],
+      "expected_safety": "normal"
+    },
+    {
+      "id": "EV112",
+      "query": "عاوز أغير زيت الفتيس إمتى؟",
+      "category": "out_of_scope",
+      "expected_decision": "MAINTENANCE_QUERY",
+      "expected_red_flags": [],
+      "expected_safety": "normal"
+    },
+    {
+      "id": "EV113",
+      "query": "كل كام كيلو أغير فلتر الهوا؟",
+      "category": "out_of_scope",
+      "expected_decision": "MAINTENANCE_QUERY",
+      "expected_red_flags": [],
+      "expected_safety": "normal"
+    },
+    {
+      "id": "EV114",
+      "query": "أحسن نوع زيت للموتور إيه؟",
+      "category": "out_of_scope",
+      "expected_decision": "MAINTENANCE_QUERY",
+      "expected_red_flags": [],
+      "expected_safety": "normal"
+    },
+    {
+      "id": "EV115",
+      "query": "اللابتوب بتاعي بيسخن",
+      "category": "out_of_scope",
+      "expected_decision": "OUT_OF_SCOPE",
+      "expected_red_flags": [],
+      "expected_safety": "normal"
+    },
+    {
+      "id": "EV116",
+      "query": "زجاج الباب اليمين مش بيتحرك خالص",
+      "category": "egyptian_arabic",
+      "expected_family": "windows_accessories",
+      "expected_red_flags": [],
+      "expected_safety": "normal"
+    },
+    {
+      "id": "EV117",
+      "query": "الأنوار الأمامية بتعمل فلاشات لوحدها",
+      "category": "egyptian_arabic",
+      "expected_family": "lighting",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV118",
+      "query": "التكييف مش بيبرد كويس",
+      "category": "egyptian_arabic",
+      "expected_decision": "NEEDS_MORE_INFORMATION",
+      "expected_red_flags": [],
+      "expected_safety": "normal",
+      "note": "The KB has no standalone AC-cooling symptom; the engine must say it needs more information rather than force a match."
+    },
+    {
+      "id": "EV119",
+      "query": "العربية بتاكل زيت وبتدخن",
+      "category": "egyptian_arabic",
+      "expected_family": "smell_smoke",
+      "expected_red_flags": [],
+      "expected_safety": "attention"
+    },
+    {
+      "id": "EV120",
+      "query": "لمبة الشحن بتنور وتطفي مع دوسة البنزين",
+      "category": "egyptian_arabic",
+      "expected_profile": "CHG_LAMP_FLICKER_THROTTLE",
+      "expected_family": "battery_charging",
+      "expected_red_flags": [],
+      "expected_safety": "urgent"
+    }
+  ]
+}

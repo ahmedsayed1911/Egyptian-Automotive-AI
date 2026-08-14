@@ -1,0 +1,13 @@
+# Phase 4 audio decode / normalization
+av>=12.0
+numpy>=1.24
+
+# Local/open speech-to-text. Model weights use the normal Hugging Face cache.
+faster-whisper>=1.1
+
+# Optional local TTS on non-Windows platforms. Windows uses System.Speech
+# without a Python package. Voice availability depends on the operating system.
+pyttsx3>=2.90; platform_system != "Windows"
+
+# Optional high-quality Egyptian Arabic TTS (network required, no paid API).
+edge-tts>=7.0

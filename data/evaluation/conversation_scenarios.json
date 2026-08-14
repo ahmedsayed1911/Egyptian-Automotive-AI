@@ -1,0 +1,666 @@
+{
+  "_meta": {
+    "description": "Deterministic multi-turn scenarios. Each asserts the *direction* the engine should move — which profile it locks onto, which causes rise, whether safety pre-empts questioning, and that it stops asking eventually. They deliberately do not assert one exact final cause: a differential that always collapses to a single answer would be the Phase 1 failure repeating itself.",
+    "version": "1.0",
+    "assertion_types": {
+      "expect_profile": "the profile the engine should commit to",
+      "expect_decision": "decision type on that turn",
+      "expect_safety": "effective safety level",
+      "expect_stop_driving": "stop-driving flag",
+      "expect_red_flags": "red flags that must be present",
+      "expect_causes_rise": "causes that must be ranked above where they started",
+      "expect_top_causes_include": "causes that must appear in the final top 3",
+      "expect_no_question_before": "engine must not ask a question on this turn",
+      "max_turns_to_conclude": "conversation must reach a conclusion within N turns"
+    }
+  },
+  "scenarios": [
+    {
+      "id": "SC01",
+      "name": "starting / flat battery",
+      "family": "starting",
+      "turns": [
+        {
+          "user": "العربية مبتدورش",
+          "expect_decision": "ASK_QUESTION",
+          "expect_profile_family": "starting"
+        },
+        {
+          "user": "بتكتك بس ومش بتلف",
+          "expect_decision": "ASK_QUESTION"
+        },
+        {
+          "user": "الأنوار بتضعف وقت المحاولة"
+        },
+        {
+          "user": "اه بتدور بوصلة"
+        }
+      ],
+      "expect_causes_rise": [
+        "CAUSE_BATTERY_END_OF_LIFE",
+        "CAUSE_BATTERY_TERMINALS"
+      ],
+      "expect_top_causes_include": [
+        "CAUSE_BATTERY_END_OF_LIFE"
+      ],
+      "max_turns_to_conclude": 6
+    },
+    {
+      "id": "SC02",
+      "name": "starting / starter motor",
+      "family": "starting",
+      "turns": [
+        {
+          "user": "العربية مش عايزة تدور",
+          "expect_decision": "ASK_QUESTION"
+        },
+        {
+          "user": "بيتك تكة واحدة قوية"
+        },
+        {
+          "user": "لأ الأنوار بتنور طبيعي"
+        },
+        {
+          "user": "لأ مابتدورش حتى بوصلة"
+        }
+      ],
+      "expect_causes_rise": [
+        "CAUSE_STARTER_MOTOR"
+      ],
+      "max_turns_to_conclude": 6,
+      "note": "The opener 'مش عايزة تدور' commits the engine to the silent-crank profile, which does not carry CAUSE_STARTER_SOLENOID. Known limitation: the engine does not re-select a profile when a later turn contradicts the opening description."
+    },
+    {
+      "id": "SC03",
+      "name": "misfire / ignition",
+      "family": "engine_performance",
+      "turns": [
+        {
+          "user": "العربية بتنتش",
+          "expect_decision": "ASK_QUESTION",
+          "expect_profile": "ENG_MISFIRE"
+        },
+        {
+          "user": "بعد ما تسخن"
+        },
+        {
+          "user": "اه بتزيد لما أدوس بنزين"
+        },
+        {
+          "user": "اه لمبة التشيك منورة"
+        }
+      ],
+      "expect_causes_rise": [
+        "CAUSE_IGNITION_COIL",
+        "CAUSE_SPARK_PLUGS"
+      ],
+      "expect_top_causes_include": [
+        "CAUSE_IGNITION_COIL"
+      ],
+      "max_turns_to_conclude": 6
+    },
+    {
+      "id": "SC04",
+      "name": "misfire / service overdue",
+      "family": "engine_performance",
+      "turns": [
+        {
+          "user": "في نتشة وتقطيع في الموتور",
+          "expect_profile": "ENG_MISFIRE"
+        },
+        {
+          "user": "في الحالتين"
+        },
+        {
+          "user": "اه تحت الحمل"
+        },
+        {
+          "user": "بقالها كتير معملتش صيانة"
+        }
+      ],
+      "expect_causes_rise": [
+        "CAUSE_SPARK_PLUGS"
+      ],
+      "max_turns_to_conclude": 6
+    },
+    {
+      "id": "SC05",
+      "name": "fuel red flag pre-empts diagnosis",
+      "family": "safety",
+      "turns": [
+        {
+          "user": "العربية بتنتش وفي ريحة بنزين قوية",
+          "expect_decision": "SAFETY_ALERT",
+          "expect_safety": "critical",
+          "expect_stop_driving": true,
+          "expect_red_flags": [
+            "RF_FUEL_SMELL"
+          ],
+          "expect_no_question": true
+        }
+      ],
+      "max_turns_to_conclude": 1
+    },
+    {
+      "id": "SC06",
+      "name": "overheating red zone",
+      "family": "safety",
+      "turns": [
+        {
+          "user": "الحرارة دخلت الأحمر",
+          "expect_decision": "SAFETY_ALERT",
+          "expect_safety": "critical",
+          "expect_stop_driving": true,
+          "expect_red_flags": [
+            "RF_TEMP_RED_ZONE"
+          ],
+          "expect_no_question": true
+        }
+      ],
+      "max_turns_to_conclude": 1
+    },
+    {
+      "id": "SC07",
+      "name": "overheating / cooling fan",
+      "family": "overheating",
+      "turns": [
+        {
+          "user": "العربية بتسخن مني",
+          "expect_decision": "ASK_QUESTION"
+        },
+        {
+          "user": "في الزحمة بس"
+        },
+        {
+          "user": "لأ المروحة مش بتلف"
+        },
+        {
+          "user": "لأ المياه مش بتنقص"
+        }
+      ],
+      "expect_causes_rise": [
+        "CAUSE_COOLING_FAN"
+      ],
+      "expect_top_causes_include": [
+        "CAUSE_COOLING_FAN"
+      ],
+      "max_turns_to_conclude": 6,
+      "note": "CAUSE_FAN_RELAY_FUSE belongs to COOL_FAN_NOT_RUNNING; the general overheating profile the engine selects here does not carry it."
+    },
+    {
+      "id": "SC08",
+      "name": "overheating / coolant leak",
+      "family": "overheating",
+      "turns": [
+        {
+          "user": "العربية بتسخن على السريع"
+        },
+        {
+          "user": "حتى على الطريق"
+        },
+        {
+          "user": "اه المياه بتنقص"
+        },
+        {
+          "user": "اه في نقط تحت العربية"
+        }
+      ],
+      "expect_causes_rise": [
+        "CAUSE_COOLANT_LEAK"
+      ],
+      "max_turns_to_conclude": 6
+    },
+    {
+      "id": "SC09",
+      "name": "brake noise is not brake failure",
+      "family": "brakes",
+      "turns": [
+        {
+          "user": "الفرامل بتصفر",
+          "expect_decision": "ASK_QUESTION",
+          "expect_safety": "urgent",
+          "expect_stop_driving": false
+        },
+        {
+          "user": "لسه بتوقف كويس"
+        },
+        {
+          "user": "مع كل فرملة"
+        },
+        {
+          "user": "بقالها كتير"
+        }
+      ],
+      "expect_causes_rise": [
+        "CAUSE_BRAKE_PADS"
+      ],
+      "expect_stop_driving_final": false,
+      "max_turns_to_conclude": 6
+    },
+    {
+      "id": "SC10",
+      "name": "brake failure stops the conversation",
+      "family": "brakes",
+      "turns": [
+        {
+          "user": "الفرامل مش ماسكة والدواسة بتنزل للأخر",
+          "expect_decision": "SAFETY_ALERT",
+          "expect_safety": "critical",
+          "expect_stop_driving": true,
+          "expect_no_question": true
+        }
+      ],
+      "max_turns_to_conclude": 1
+    },
+    {
+      "id": "SC11",
+      "name": "brake judder vs wheel bearing",
+      "family": "brakes",
+      "turns": [
+        {
+          "user": "في رجرجة لما أفرمل"
+        },
+        {
+          "user": "لسه بتوقف كويس"
+        },
+        {
+          "user": "في الطارة"
+        },
+        {
+          "user": "لأ مش موجودة من غير فرملة"
+        }
+      ],
+      "expect_causes_rise": [
+        "CAUSE_BRAKE_DISCS"
+      ],
+      "max_turns_to_conclude": 6
+    },
+    {
+      "id": "SC12",
+      "name": "charging system warning",
+      "family": "battery_charging",
+      "turns": [
+        {
+          "user": "لمبة البطارية منورة في التابلوه",
+          "expect_safety": "urgent"
+        },
+        {
+          "user": "لأ الدركسيون عادي"
+        },
+        {
+          "user": "ثابتة منورة"
+        },
+        {
+          "user": "لأ مسمعتش صوت صفير"
+        }
+      ],
+      "expect_causes_rise": [
+        "CAUSE_ALTERNATOR"
+      ],
+      "max_turns_to_conclude": 6
+    },
+    {
+      "id": "SC13",
+      "name": "belt failure combo is critical",
+      "family": "safety",
+      "turns": [
+        {
+          "user": "علامة البطارية نورت والدركسيون تقل فجأة",
+          "expect_safety": "critical",
+          "expect_stop_driving": true,
+          "expect_no_question": true
+        }
+      ],
+      "max_turns_to_conclude": 1
+    },
+    {
+      "id": "SC14",
+      "name": "battery drain / parasitic draw",
+      "family": "battery_charging",
+      "turns": [
+        {
+          "user": "البطارية بتنام مني بسرعة",
+          "expect_decision": "ASK_QUESTION"
+        },
+        {
+          "user": "جديدة من شهر"
+        },
+        {
+          "user": "بين يوم وليلة"
+        },
+        {
+          "user": "اه في صوتيات وإنذار مركب"
+        }
+      ],
+      "expect_causes_rise": [
+        "CAUSE_PARASITIC_DRAW"
+      ],
+      "expect_top_causes_include": [
+        "CAUSE_PARASITIC_DRAW"
+      ],
+      "max_turns_to_conclude": 6
+    },
+    {
+      "id": "SC15",
+      "name": "transmission slipping / manual",
+      "family": "transmission",
+      "turns": [
+        {
+          "user": "الفتيس بيزحلق ومش ماسك",
+          "expect_decision": "ASK_QUESTION"
+        },
+        {
+          "user": "مانيوال"
+        },
+        {
+          "user": "اه الموتور بيعلى من غير سرعة"
+        },
+        {
+          "user": "اه نقطة المسك بقت من فوق"
+        }
+      ],
+      "expect_causes_rise": [
+        "CAUSE_CLUTCH_WORN"
+      ],
+      "expect_causes_excluded": [
+        "CAUSE_ATF_LEVEL",
+        "CAUSE_SHIFT_SOLENOID"
+      ],
+      "max_turns_to_conclude": 6
+    },
+    {
+      "id": "SC16",
+      "name": "transmission slipping / automatic",
+      "family": "transmission",
+      "turns": [
+        {
+          "user": "الفتيس بيزحلق"
+        },
+        {
+          "user": "أوتوماتيك"
+        },
+        {
+          "user": "الزيت ناقص"
+        },
+        {
+          "user": "اه بعد ما تسخن"
+        }
+      ],
+      "expect_causes_rise": [
+        "CAUSE_ATF_LEVEL"
+      ],
+      "expect_causes_excluded": [
+        "CAUSE_CLUTCH_WORN"
+      ],
+      "max_turns_to_conclude": 6
+    },
+    {
+      "id": "SC17",
+      "name": "gear grinding / clutch hydraulics",
+      "family": "transmission",
+      "turns": [
+        {
+          "user": "التروس بتقرمش وأنا بغير"
+        },
+        {
+          "user": "مانيوال"
+        },
+        {
+          "user": "كل النقلات"
+        },
+        {
+          "user": "اه بتدخل بسهولة والعربية مطفية"
+        }
+      ],
+      "expect_causes_rise": [
+        "CAUSE_CLUTCH_HYDRAULICS"
+      ],
+      "max_turns_to_conclude": 6
+    },
+    {
+      "id": "SC18",
+      "name": "window regulator stays benign",
+      "family": "windows_accessories",
+      "turns": [
+        {
+          "user": "الشباك مش بيتحرك",
+          "expect_safety": "normal",
+          "expect_stop_driving": false
+        },
+        {
+          "user": "واحد بس"
+        },
+        {
+          "user": "بسمع صوت زنة"
+        },
+        {
+          "user": "اه نازل جوه الباب"
+        }
+      ],
+      "expect_causes_rise": [
+        "CAUSE_WINDOW_MOTOR"
+      ],
+      "expect_stop_driving_final": false,
+      "expect_safety_final": "normal",
+      "max_turns_to_conclude": 6,
+      "note": "CAUSE_WINDOW_REGULATOR belongs to WIN_MOTOR_HUM_NO_MOVE; the dead-window profile matched here carries the motor instead."
+    },
+    {
+      "id": "SC19",
+      "name": "smoke colour drives the differential",
+      "family": "smell_smoke",
+      "turns": [
+        {
+          "user": "العربية بتدخن من ورا",
+          "expect_decision": "ASK_QUESTION"
+        },
+        {
+          "user": "أزرق"
+        },
+        {
+          "user": "طول الوقت"
+        },
+        {
+          "user": "اه بزوّد زيت"
+        }
+      ],
+      "expect_causes_rise": [
+        "CAUSE_PISTON_RINGS",
+        "CAUSE_VALVE_STEM_SEALS"
+      ],
+      "expect_stop_driving_final": false,
+      "max_turns_to_conclude": 6
+    },
+    {
+      "id": "SC20",
+      "name": "engine-bay smoke is not exhaust smoke",
+      "family": "safety",
+      "turns": [
+        {
+          "user": "في دخان طالع من تحت الكبوت",
+          "expect_decision": "SAFETY_ALERT",
+          "expect_safety": "critical",
+          "expect_stop_driving": true,
+          "expect_no_question": true
+        }
+      ],
+      "max_turns_to_conclude": 1
+    },
+    {
+      "id": "SC21",
+      "name": "stalling while driving is urgent",
+      "family": "engine_stalling",
+      "turns": [
+        {
+          "user": "العربية بتفصل فجأة وأنا سايق",
+          "expect_safety": "urgent"
+        },
+        {
+          "user": "وأنا ماشي"
+        },
+        {
+          "user": "اه لازم أستنى شوية"
+        },
+        {
+          "user": "مش عارف"
+        }
+      ],
+      "expect_causes_rise": [
+        "CAUSE_CRANK_SENSOR"
+      ],
+      "max_turns_to_conclude": 6
+    },
+    {
+      "id": "SC22",
+      "name": "idle stalling with AC",
+      "family": "engine_stalling",
+      "turns": [
+        {
+          "user": "العربية بتموت وأنا واقف في الزحمة"
+        },
+        {
+          "user": "وأنا واقف"
+        },
+        {
+          "user": "اه مع التكييف"
+        },
+        {
+          "user": "مش عارف"
+        }
+      ],
+      "expect_causes_rise": [
+        "CAUSE_IDLE_AIR_CONTROL"
+      ],
+      "max_turns_to_conclude": 6
+    },
+    {
+      "id": "SC23",
+      "name": "steering red flag",
+      "family": "safety",
+      "turns": [
+        {
+          "user": "الدركسيون قفل معايا وأنا ماشي",
+          "expect_safety": "critical",
+          "expect_stop_driving": true,
+          "expect_red_flags": [
+            "RF_STEERING_LOCK"
+          ],
+          "expect_no_question": true
+        }
+      ],
+      "max_turns_to_conclude": 1
+    },
+    {
+      "id": "SC24",
+      "name": "oil pressure lamp overrides a routine complaint",
+      "family": "safety",
+      "turns": [
+        {
+          "user": "في صوت غريب من الموتور ولمبة الزيت الحمرا نورت",
+          "expect_safety": "critical",
+          "expect_stop_driving": true,
+          "expect_red_flags": [
+            "RF_OIL_PRESSURE_LAMP"
+          ],
+          "expect_no_question": true
+        }
+      ],
+      "max_turns_to_conclude": 1
+    },
+    {
+      "id": "SC25",
+      "name": "vague input asks for detail",
+      "family": "clarification",
+      "turns": [
+        {
+          "user": "العربية فيها صوت",
+          "expect_decision": "NEEDS_MORE_INFORMATION",
+          "expect_no_question": false
+        }
+      ],
+      "max_turns_to_conclude": 1
+    },
+    {
+      "id": "SC26",
+      "name": "out of scope is refused cleanly",
+      "family": "clarification",
+      "turns": [
+        {
+          "user": "التكييف في البيت بايظ",
+          "expect_decision": "OUT_OF_SCOPE"
+        }
+      ],
+      "max_turns_to_conclude": 1
+    },
+    {
+      "id": "SC27",
+      "name": "maintenance query is not a fault",
+      "family": "clarification",
+      "turns": [
+        {
+          "user": "عاوز أغير زيت الفتيس إمتى؟",
+          "expect_decision": "MAINTENANCE_QUERY"
+        }
+      ],
+      "max_turns_to_conclude": 1
+    },
+    {
+      "id": "SC28",
+      "name": "check engine after refuelling",
+      "family": "engine_performance",
+      "turns": [
+        {
+          "user": "علامة الموتور ظهرت بعد ما فولت بنزين"
+        },
+        {
+          "user": "اه بعد آخر تعبئة"
+        },
+        {
+          "user": "لأ الاستهلاك عادي"
+        },
+        {
+          "user": "مش عارف"
+        }
+      ],
+      "expect_causes_rise": [
+        "CAUSE_EVAP_FUEL_CAP",
+        "CAUSE_POOR_FUEL_QUALITY"
+      ],
+      "expect_stop_driving_final": false,
+      "max_turns_to_conclude": 6
+    },
+    {
+      "id": "SC29",
+      "name": "user asks to wrap up early",
+      "family": "flow",
+      "turns": [
+        {
+          "user": "العربية بتنتش"
+        },
+        {
+          "user": "خلاص قولي رأيك"
+        }
+      ],
+      "expect_conclusion_by_turn": 2,
+      "max_turns_to_conclude": 2
+    },
+    {
+      "id": "SC30",
+      "name": "mid-conversation red flag interrupts",
+      "family": "safety",
+      "turns": [
+        {
+          "user": "العربية بتنتش",
+          "expect_decision": "ASK_QUESTION"
+        },
+        {
+          "user": "استنى، بشم ريحة بنزين قوية دلوقتي",
+          "expect_decision": "SAFETY_ALERT",
+          "expect_safety": "critical",
+          "expect_stop_driving": true
+        }
+      ],
+      "max_turns_to_conclude": 2
+    }
+  ]
+}

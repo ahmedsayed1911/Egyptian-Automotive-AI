@@ -1,0 +1,24 @@
+# Phase 1 — dataset audit only. No RAG / LLM / vector DB / API dependencies.
+pandas>=2.0
+numpy>=1.24
+openpyxl>=3.1          # .xlsx read + write (Arabic-safe)
+
+# Reporting figures
+matplotlib>=3.7
+arabic-reshaper>=3.0   # connects Arabic glyphs in chart labels
+python-bidi>=0.4       # right-to-left reordering in chart labels
+
+# Optional: Parquet export. The pipeline degrades gracefully without it.
+pyarrow>=14.0
+
+# Phase 3 deterministic offline semantic retrieval. The neural encoder remains
+# optional; these packages are the no-download runtime used in containers/CI.
+scikit-learn>=1.3
+scipy>=1.10
+
+# Tests
+pytest>=7.4
+
+# Phase 4 voice dependencies are intentionally separate because STT model
+# runtimes are large and text-only users do not need them. Install with:
+#   pip install -r requirements-voice.txt

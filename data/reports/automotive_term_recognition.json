@@ -1,0 +1,425 @@
+[
+  {
+    "id": "TERM_SPARK",
+    "category": "automotive_term",
+    "label": "",
+    "expected_utterance": "بوجيهات",
+    "stt_transcript": "بوجيهات",
+    "normalized_transcript": "بوجيهات",
+    "automotive_concepts": [
+      "part:spark_plugs"
+    ],
+    "automotive_terms": [
+      "بوجيه",
+      "بوجيهات"
+    ],
+    "red_flags": [],
+    "decision": "",
+    "profile_id": "",
+    "effective_safety": "",
+    "stop_driving": false,
+    "tts_response_text": "",
+    "reference_profile_id": "",
+    "short_answer_intent": null
+  },
+  {
+    "id": "TERM_COIL",
+    "category": "automotive_term",
+    "label": "",
+    "expected_utterance": "كويلات",
+    "stt_transcript": "كويلات",
+    "normalized_transcript": "كويلات",
+    "automotive_concepts": [
+      "part:ignition_coil"
+    ],
+    "automotive_terms": [
+      "كويل",
+      "كويلات"
+    ],
+    "red_flags": [],
+    "decision": "",
+    "profile_id": "",
+    "effective_safety": "",
+    "stop_driving": false,
+    "tts_response_text": "",
+    "reference_profile_id": "",
+    "short_answer_intent": null
+  },
+  {
+    "id": "TERM_ALT",
+    "category": "automotive_term",
+    "label": "",
+    "expected_utterance": "دينمو",
+    "stt_transcript": "دينمو",
+    "normalized_transcript": "دينامو",
+    "automotive_concepts": [
+      "part:alternator"
+    ],
+    "automotive_terms": [
+      "دينامو"
+    ],
+    "red_flags": [],
+    "decision": "",
+    "profile_id": "",
+    "effective_safety": "",
+    "stop_driving": false,
+    "tts_response_text": "",
+    "reference_profile_id": "",
+    "short_answer_intent": null
+  },
+  {
+    "id": "TERM_STARTER",
+    "category": "automotive_term",
+    "label": "",
+    "expected_utterance": "مارش",
+    "stt_transcript": "مارش",
+    "normalized_transcript": "مارش",
+    "automotive_concepts": [
+      "part:starter"
+    ],
+    "automotive_terms": [
+      "مارش"
+    ],
+    "red_flags": [],
+    "decision": "",
+    "profile_id": "",
+    "effective_safety": "",
+    "stop_driving": false,
+    "tts_response_text": "",
+    "reference_profile_id": "",
+    "short_answer_intent": null
+  },
+  {
+    "id": "TERM_TIMING",
+    "category": "automotive_term",
+    "label": "",
+    "expected_utterance": "سير كتينة",
+    "stt_transcript": "سير كتينة",
+    "normalized_transcript": "سير كاتينة",
+    "automotive_concepts": [
+      "part:timing_belt"
+    ],
+    "automotive_terms": [
+      "كاتينة"
+    ],
+    "red_flags": [],
+    "decision": "",
+    "profile_id": "",
+    "effective_safety": "",
+    "stop_driving": false,
+    "tts_response_text": "",
+    "reference_profile_id": "",
+    "short_answer_intent": null
+  },
+  {
+    "id": "TERM_RAD",
+    "category": "automotive_term",
+    "label": "",
+    "expected_utterance": "ردياتير",
+    "stt_transcript": "ردياتير",
+    "normalized_transcript": "ردياتير",
+    "automotive_concepts": [
+      "part:radiator"
+    ],
+    "automotive_terms": [
+      "رادياتير"
+    ],
+    "red_flags": [],
+    "decision": "",
+    "profile_id": "",
+    "effective_safety": "",
+    "stop_driving": false,
+    "tts_response_text": "",
+    "reference_profile_id": "",
+    "short_answer_intent": null
+  },
+  {
+    "id": "TERM_THERM",
+    "category": "automotive_term",
+    "label": "",
+    "expected_utterance": "ثرموستات",
+    "stt_transcript": "ثرموستات",
+    "normalized_transcript": "ثرموستات",
+    "automotive_concepts": [
+      "part:thermostat"
+    ],
+    "automotive_terms": [
+      "ثرموستات"
+    ],
+    "red_flags": [],
+    "decision": "",
+    "profile_id": "",
+    "effective_safety": "",
+    "stop_driving": false,
+    "tts_response_text": "",
+    "reference_profile_id": "",
+    "short_answer_intent": null
+  },
+  {
+    "id": "TERM_PUMP",
+    "category": "automotive_term",
+    "label": "",
+    "expected_utterance": "طلمبة بنزين",
+    "stt_transcript": "طلمبة بنزين",
+    "normalized_transcript": "طلمبة بنزين",
+    "automotive_concepts": [
+      "part:fuel_pump"
+    ],
+    "automotive_terms": [
+      "طلمبة بنزين"
+    ],
+    "red_flags": [],
+    "decision": "",
+    "profile_id": "",
+    "effective_safety": "",
+    "stop_driving": false,
+    "tts_response_text": "",
+    "reference_profile_id": "",
+    "short_answer_intent": null
+  },
+  {
+    "id": "TERM_INJECT",
+    "category": "automotive_term",
+    "label": "",
+    "expected_utterance": "رشاشات",
+    "stt_transcript": "رشاشات",
+    "normalized_transcript": "رشاشات",
+    "automotive_concepts": [
+      "part:injectors"
+    ],
+    "automotive_terms": [
+      "بخاخات"
+    ],
+    "red_flags": [],
+    "decision": "",
+    "profile_id": "",
+    "effective_safety": "",
+    "stop_driving": false,
+    "tts_response_text": "",
+    "reference_profile_id": "",
+    "short_answer_intent": null
+  },
+  {
+    "id": "TERM_TRANS",
+    "category": "automotive_term",
+    "label": "",
+    "expected_utterance": "فتيس",
+    "stt_transcript": "فتيس",
+    "normalized_transcript": "فتيس",
+    "automotive_concepts": [
+      "part:transmission"
+    ],
+    "automotive_terms": [
+      "فتيس"
+    ],
+    "red_flags": [],
+    "decision": "",
+    "profile_id": "",
+    "effective_safety": "",
+    "stop_driving": false,
+    "tts_response_text": "",
+    "reference_profile_id": "",
+    "short_answer_intent": null
+  },
+  {
+    "id": "TERM_CLUTCH",
+    "category": "automotive_term",
+    "label": "",
+    "expected_utterance": "دبرياج",
+    "stt_transcript": "دبرياج",
+    "normalized_transcript": "دبرياج",
+    "automotive_concepts": [
+      "part:clutch"
+    ],
+    "automotive_terms": [
+      "دبرياج"
+    ],
+    "red_flags": [],
+    "decision": "",
+    "profile_id": "",
+    "effective_safety": "",
+    "stop_driving": false,
+    "tts_response_text": "",
+    "reference_profile_id": "",
+    "short_answer_intent": null
+  },
+  {
+    "id": "TERM_DISCS",
+    "category": "automotive_term",
+    "label": "",
+    "expected_utterance": "طنابير",
+    "stt_transcript": "طنابير",
+    "normalized_transcript": "طنابير",
+    "automotive_concepts": [
+      "part:brake_discs"
+    ],
+    "automotive_terms": [
+      "طنابير"
+    ],
+    "red_flags": [],
+    "decision": "",
+    "profile_id": "",
+    "effective_safety": "",
+    "stop_driving": false,
+    "tts_response_text": "",
+    "reference_profile_id": "",
+    "short_answer_intent": null
+  },
+  {
+    "id": "TERM_PADS",
+    "category": "automotive_term",
+    "label": "",
+    "expected_utterance": "تيل فرامل",
+    "stt_transcript": "تيل فرامل",
+    "normalized_transcript": "تيل فرامل",
+    "automotive_concepts": [
+      "part:brake_pads"
+    ],
+    "automotive_terms": [
+      "تيل"
+    ],
+    "red_flags": [],
+    "decision": "",
+    "profile_id": "",
+    "effective_safety": "",
+    "stop_driving": false,
+    "tts_response_text": "",
+    "reference_profile_id": "",
+    "short_answer_intent": null
+  },
+  {
+    "id": "TERM_STEER",
+    "category": "automotive_term",
+    "label": "",
+    "expected_utterance": "دركسيون",
+    "stt_transcript": "دركسيون",
+    "normalized_transcript": "دركسيون",
+    "automotive_concepts": [
+      "part:power_steering"
+    ],
+    "automotive_terms": [
+      "باور"
+    ],
+    "red_flags": [],
+    "decision": "",
+    "profile_id": "",
+    "effective_safety": "",
+    "stop_driving": false,
+    "tts_response_text": "",
+    "reference_profile_id": "",
+    "short_answer_intent": null
+  },
+  {
+    "id": "TERM_MAF",
+    "category": "automotive_term",
+    "label": "",
+    "expected_utterance": "حساس MAF",
+    "stt_transcript": "حساس MAF",
+    "normalized_transcript": "حساس MAF",
+    "automotive_concepts": [
+      "part:maf_sensor"
+    ],
+    "automotive_terms": [
+      "حساس الهوا",
+      "MAF"
+    ],
+    "red_flags": [],
+    "decision": "",
+    "profile_id": "",
+    "effective_safety": "",
+    "stop_driving": false,
+    "tts_response_text": "",
+    "reference_profile_id": "",
+    "short_answer_intent": null
+  },
+  {
+    "id": "TERM_MAP",
+    "category": "automotive_term",
+    "label": "",
+    "expected_utterance": "حساس MAP",
+    "stt_transcript": "حساس MAP",
+    "normalized_transcript": "حساس MAP",
+    "automotive_concepts": [
+      "part:map_sensor"
+    ],
+    "automotive_terms": [
+      "حساس الضغط",
+      "MAP"
+    ],
+    "red_flags": [],
+    "decision": "",
+    "profile_id": "",
+    "effective_safety": "",
+    "stop_driving": false,
+    "tts_response_text": "",
+    "reference_profile_id": "",
+    "short_answer_intent": null
+  },
+  {
+    "id": "TERM_ABS",
+    "category": "automotive_term",
+    "label": "",
+    "expected_utterance": "ABS",
+    "stt_transcript": "ABS",
+    "normalized_transcript": "ABS",
+    "automotive_concepts": [
+      "part:abs"
+    ],
+    "automotive_terms": [
+      "إيه بي إس",
+      "ABS"
+    ],
+    "red_flags": [],
+    "decision": "",
+    "profile_id": "",
+    "effective_safety": "",
+    "stop_driving": false,
+    "tts_response_text": "",
+    "reference_profile_id": "",
+    "short_answer_intent": null
+  },
+  {
+    "id": "TERM_O2",
+    "category": "automotive_term",
+    "label": "",
+    "expected_utterance": "حساس أكسجين",
+    "stt_transcript": "حساس أكسجين",
+    "normalized_transcript": "حساس اكسجين",
+    "automotive_concepts": [
+      "part:oxygen_sensor"
+    ],
+    "automotive_terms": [
+      "حساس اكسجين"
+    ],
+    "red_flags": [],
+    "decision": "",
+    "profile_id": "",
+    "effective_safety": "",
+    "stop_driving": false,
+    "tts_response_text": "",
+    "reference_profile_id": "",
+    "short_answer_intent": null
+  },
+  {
+    "id": "TERM_WINDOW",
+    "category": "automotive_term",
+    "label": "",
+    "expected_utterance": "موتور الشباك",
+    "stt_transcript": "موتور الشباك",
+    "normalized_transcript": "موتور الشباك",
+    "automotive_concepts": [
+      "part:window_motor"
+    ],
+    "automotive_terms": [
+      "موتور الشباك"
+    ],
+    "red_flags": [],
+    "decision": "",
+    "profile_id": "",
+    "effective_safety": "",
+    "stop_driving": false,
+    "tts_response_text": "",
+    "reference_profile_id": "",
+    "short_answer_intent": null
+  }
+]
