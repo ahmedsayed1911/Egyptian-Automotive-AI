@@ -575,6 +575,15 @@ the system can improve without overstating readiness.
 | Phase 4 — Voice | Added pluggable STT/TTS, VAD, automotive transcript correction, safety preservation, and separated evidence types. |
 | Phase 5 — Product integration | Added FastAPI, the React RTL client, deployment packaging, concurrency tests, and end-to-end verification. |
 
+## License
+
+[MIT](LICENSE) for the source code in this repository.
+
+The bundled automotive data under `data/` is retained for reproducibility and
+audit of the knowledge-reconstruction work described above; it is not covered
+by the MIT grant and keeps whatever terms apply to it at source. This project
+is an engineering demonstration, not a substitute for a qualified mechanic.
+
 ## Author
 
 **Ahmed Sayed**
